@@ -37,7 +37,7 @@ const ok=(c,m)=>{if(!c){console.error('FALHOU: '+m);process.exitCode=1}else cons
   ok((await p.inputValue('[name=cpf]'))==='529.982.247-25','CPF ganha máscara');
   await p.check('[name=eq][value=com]');
   await Promise.all([p.waitForURL('https://wa.me/**'),p.click('#form-wa [type=submit]')]);
-  ok(wa.startsWith('Oi, Caverna! Me chamo Ana Teste, vim pelo site e quero fechar o plano Mensal com equipamento (R$ 285).'),'mensagem do plano');
+  ok(wa.startsWith('Oi, Caverna! Me chamo Ana Teste, vim pelo site e quero fechar o plano Mensal com equipamento (R$ 285).'),'mensagem do plano: '+wa.split('\n')[0]);
   ok(wa.includes('CPF: 529.982.247-25')&&wa.includes('Data de nascimento: 20/04/1995')&&wa.includes('Gênero: Feminino'),'dados do formulário vão na mensagem');
 
   await p.goto(BASE+'/');

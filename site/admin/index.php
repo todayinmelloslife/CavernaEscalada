@@ -24,6 +24,20 @@ header('Cache-Control: no-store'); header('X-Robots-Tag: noindex, nofollow');
   <label>Senha<input name="senha" type="password" autocomplete="current-password" required></label>
   <p class="erro" id="login-erro" role="alert" hidden></p>
   <button class="bt">Entrar</button>
+  <button type="button" class="link" data-troca="cad">Não tem conta? Criar conta</button>
+ </form>
+ <form class="login-caixa" id="f-cad" hidden>
+  <img class="logo" src="../assets/logo.svg" alt="Caverna" width="72" height="72">
+  <h1>Criar conta</h1>
+  <p class="nota">Depois de criar, a administradora precisa aprovar seu acesso.</p>
+  <label>Seu nome<input name="nome" autocomplete="name" required maxlength="80"></label>
+  <label>Usuário <small>(para entrar)</small><input name="usuario" autocomplete="username" autocapitalize="none" required maxlength="30"></label>
+  <label>Senha <small>(10+ caracteres, letras e números)</small><input name="senha" type="password" autocomplete="new-password" required></label>
+  <label>Repita a senha<input name="senha2" type="password" autocomplete="new-password" required></label>
+  <p class="erro" id="cad-erro" role="alert" hidden></p>
+  <p class="ok" id="cad-ok" hidden>Pedido enviado! Assim que a administradora aprovar, é só entrar com esse usuário e senha.</p>
+  <button class="bt">Pedir acesso</button>
+  <button type="button" class="link" data-troca="login">Já tenho conta. Entrar</button>
  </form>
 </main>
 
@@ -110,6 +124,11 @@ header('Cache-Control: no-store'); header('X-Robots-Tag: noindex, nofollow');
    <label>Repita a nova<input name="nova2" type="password" autocomplete="new-password" required></label>
    <button class="bt">Trocar senha</button>
   </form>
+  <div class="caixa" id="equipe" hidden>
+   <h2>Equipe</h2>
+   <p class="nota">Quem cria conta na tela de entrada aparece aqui e só entra depois que você aprovar.</p>
+   <div id="lista-equipe" class="lista-equipe"></div>
+  </div>
   <button class="bt contorno" id="sair">Sair do painel</button>
  </section>
 </div>
