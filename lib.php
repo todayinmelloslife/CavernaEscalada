@@ -64,7 +64,9 @@ function db(): PDO {
   if (!$p) {
     $p=new PDO('sqlite:'.dados_dir().'/caverna.sqlite',null,null,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC]);
     $p->exec('PRAGMA busy_timeout=5000'); $p->exec('PRAGMA journal_mode=WAL');
-    if ((int)$p->query('PRAGMA user_version')->fetchColumn()<1) { foreach (SCHEMA as $s) $p->exec($s); $p->exec('PRAGMA user_version=1'); }
+    $v=(int)$p->query('PRAGMA user_version')->fetchColumn();
+    if ($v<1) { foreach (SCHEMA as $s) $p->exec($s); }
+    if ($v<2) { try { $p->exec('ALTER TABLE cliques ADD COLUMN cookies TEXT'); } catch (Throwable $e) {} $p->exec('PRAGMA user_version=2'); }
   }
   return $p;
 }

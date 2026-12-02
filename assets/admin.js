@@ -72,10 +72,13 @@ function dias(){
   el.querySelectorAll('i[data-h]').forEach(i=>i.style.height=Math.max(2,i.dataset.h)+'%');
 }
 const dClique=$('#d-clique');
+const ckc=c=>c.cookies||{}, br=d=>d?d.split('-').reverse().join('/'):'';
+function celCookie(c){const k=ckc(c),a=k.aceitou||(c.visitante?'sim':'—'),n=c.visitante?cliques.filter(x=>x.visitante===c.visitante).length:0;
+  return `<span class="tag ${a==='sim'?'t-sim':'t-nao'}">${a==='sim'?'Aceitou':a==='não'?'Recusou':a==='—'?'—':'Não respondeu'}</span>${c.visitante?`<br><small class="cod" title="Código do visitante">#${esc(c.visitante.slice(0,6))}</small>`:''}${k.primeiraVisita?`<br><small>1ª visita ${esc(br(k.primeiraVisita))}</small>`:''}${n>1?`<br><small>${n} cliques</small>`:''}${+c.retorno?'<br><small>voltou</small>':''}`}
 function abreClique(id){
   const c=cliques.find(x=>String(x.id)===String(id)); if(!c) return;
   $('#dc-tit').textContent=(c.nome||'Sem nome')+' · '+quando(c.em);
-  const linhas=[['Botão',c.botao],['Plano / produto',c.item],['E-mail',c.email],['Data de nascimento',c.nascimento],['CPF',c.cpf],['Gênero',c.genero],['Veio de',c.origem],['Aparelho',c.aparelho+' · '+c.navegador],['Já tinha vindo?',+c.retorno?'Sim':'Primeira vez']].filter(x=>x[1]);
+  const linhas=[['Botão',c.botao],['Plano / produto',c.item],['E-mail',c.email],['Data de nascimento',c.nascimento],['CPF',c.cpf],['Gênero',c.genero],['Veio de',c.origem],['Aparelho',c.aparelho+' · '+c.navegador],['Já tinha vindo?',+c.retorno?'Sim':'Primeira vez'],['Aceitou cookies?',ckc(c).aceitou],['Código do visitante',c.visitante],['Cliques dessa pessoa',c.visitante?String(cliques.filter(x=>x.visitante===c.visitante).length):''],['Primeira visita',br(ckc(c).primeiraVisita)],['Chegou pela 1ª vez por',ckc(c).primeiraOrigem],['Visita anterior',br(ckc(c).visitaAnterior)],['Página de entrada',ckc(c).paginaEntrada]].filter(x=>x[1]);
   $('#dc-dados').innerHTML=linhas.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
   $('#dc-msg').textContent=c.mensagem||'(mensagem não registrada)';
   dClique.showModal();
@@ -85,8 +88,8 @@ $('#t-cliques').addEventListener('keydown',e=>{const r=e.target.closest('[data-c
 $('#dc-fecha').addEventListener('click',()=>dClique.close());
 function desenhaTabela(){
   const q=$('#busca').value.trim().toLowerCase();
-  const l=cliques.filter(c=>!q||[c.nome,c.email,c.botao,c.item,c.origem,c.aparelho].join(' ').toLowerCase().includes(q));
-  $('#t-cliques').innerHTML=l.slice(0,1000).map(c=>`<tr data-clique="${esc(c.id)}" tabindex="0"><td>${esc(quando(c.em))}</td><td><b>${esc(c.nome||'—')}</b></td><td>${esc(c.email||'—')}</td><td>${esc(c.botao)}</td><td>${esc(c.item||'—')}</td><td><span class="tag">${esc(c.origem)}</span></td><td>${esc(c.aparelho)} · ${esc(c.navegador)}</td><td>${+c.retorno?'Sim':'Primeira vez'}</td></tr>`).join('');
+  const l=cliques.filter(c=>!q||[c.nome,c.email,c.botao,c.item,c.origem,c.aparelho,c.visitante].join(' ').toLowerCase().includes(q));
+  $('#t-cliques').innerHTML=l.slice(0,1000).map(c=>`<tr data-clique="${esc(c.id)}" tabindex="0"><td>${esc(quando(c.em))}</td><td><b>${esc(c.nome||'—')}</b></td><td>${esc(c.email||'—')}</td><td>${esc(c.botao)}</td><td>${esc(c.item||'—')}</td><td><span class="tag">${esc(c.origem)}</span></td><td>${esc(c.aparelho)} · ${esc(c.navegador)}</td><td>${celCookie(c)}</td></tr>`).join('');
   $('#sem-cliques').hidden=l.length>0;
 }
 

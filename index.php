@@ -34,7 +34,7 @@ $seta='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="
 <link rel="preload" href="assets/fontes/montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fontes/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=3">
-<script src="assets/site.js?v=4" defer></script>
+<script src="assets/site.js?v=5" defer></script>
 </head>
 <body data-whats="<?=e($wa)?>">
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>

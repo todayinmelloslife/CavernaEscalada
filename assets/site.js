@@ -17,12 +17,13 @@ function origemAtual(){
   return h.slice(0,60);
 }
 let origem=ss.get('cv_o'); const novaSessao=!origem;
-if(!origem){origem=origemAtual();ss.set('cv_o',origem)}
-let retorno=ss.get('cv_r')==='1';
+if(!origem){origem=origemAtual();ss.set('cv_o',origem);ss.set('cv_lp',(location.pathname+location.search+location.hash).slice(0,120))}
+let retorno=ss.get('cv_r')==='1', ultAntes=ss.get('cv_ua'); if(ultAntes===null){ultAntes=ck('cv_ult')||'';ss.set('cv_ua',ultAntes)}
 
 function aplicaCookies(){
   if(ck('cv_ok')!=='1') return;
   if(!ck('cv_src')) setCk('cv_src',origem,365);
+  if(!ck('cv_ini')) setCk('cv_ini',new Date().toISOString().slice(0,10),365);
   if(!ck('cv_id')) setCk('cv_id',rid(),365);
   else if(novaSessao&&ck('cv_ult')!==new Date().toDateString()){retorno=true;ss.set('cv_r','1')}
   setCk('cv_ult',new Date().toDateString(),365);
@@ -90,7 +91,7 @@ form.addEventListener('submit',e=>{
     msg='Oi, Caverna! Me chamo '+nome+', vim pelo site e quero conhecer a Caverna.';
   }
   ss.set('cv_nome',nome);
-  post('clique',{tipo:atual.tipo,botao:atual.tipo==='plano'?'Planos · '+atual.plano:atual.tipo==='produto'?'Produtos · '+atual.item:atual.botao,item:atual.item,nome,mensagem:msg,...dados,origem:origemFinal(),visitante:ck('cv_ok')==='1'?ck('cv_id')||'':'',retorno});
+  post('clique',{tipo:atual.tipo,botao:atual.tipo==='plano'?'Planos · '+atual.plano:atual.tipo==='produto'?'Produtos · '+atual.item:atual.botao,item:atual.item,nome,mensagem:msg,...dados,origem:origemFinal(),visitante:ck('cv_ok')==='1'?ck('cv_id')||'':'',retorno,cookies:{aceitou:ck('cv_ok')==='1'?'sim':ck('cv_ok')==='0'?'não':'não respondeu',primeiraOrigem:ck('cv_src')||'',primeiraVisita:ck('cv_ini')||'',visitaAnterior:ultAntes?new Date(ultAntes).toISOString().slice(0,10):'',paginaEntrada:ss.get('cv_lp')||''}});
   ['nasc','cpf','email'].forEach(n=>f(n).value='');
   const url='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
   fecha();
