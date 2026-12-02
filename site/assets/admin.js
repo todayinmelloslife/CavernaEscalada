@@ -62,6 +62,7 @@ function desenhaCliques(){
   const vis=visitas.reduce((s,v)=>s+ +v.n,0), pessoas=new Set(cliques.map(c=>c.visitante||c.nome.toLowerCase())).size, planos=cliques.filter(c=>c.tipo==='plano').length;
   $('#kpis').innerHTML=[['Visitas no site',vis,'roxo'],['Cliques nos botões',cliques.length,'laranja'],['Pessoas diferentes',pessoas,'verde'],['Pedidos de plano',planos,'vermelho'],['Quem clicou ÷ visitas',vis?Math.round(cliques.length/vis*100)+'%':'—','rosa']]
     .map(([t,v,c])=>`<div class="kpi ${c}"><span>${t}</span><b>${v}</b></div>`).join('');
+  dias();
   barras($('#g-botao'),conta(cliques,c=>c.botao),'laranja');
   barras($('#g-plano'),conta(cliques.filter(c=>c.tipo==='plano'),c=>c.item),'vermelho');
   const orig=new Map();visitas.forEach(v=>orig.set(v.origem,(orig.get(v.origem)||0)+ +v.n));
@@ -69,10 +70,30 @@ function desenhaCliques(){
   barras($('#g-aparelho'),conta(cliques,c=>c.aparelho+' · '+c.navegador),'verde');
   desenhaTabela();
 }
+function dias(){
+  const p=Math.max(1,+$('#periodo').value+1), m=new Map();
+  for(let i=p-1;i>=0;i--) m.set(diaMenos(i),0);
+  cliques.forEach(c=>{const d=new Date(new Date(c.em.replace(' ','T')+'Z').getTime()-3*3600e3).toISOString().slice(0,10);if(m.has(d))m.set(d,m.get(d)+1)});
+  const v=[...m], max=Math.max(1,...v.map(x=>x[1])), el=$('#g-dias');
+  el.innerHTML=v.map(([d,n])=>`<div class="dia" title="${d.split('-').reverse().join('/')}: ${n} clique(s)"><b>${n||''}</b><i data-h="${Math.round(n/max*100)}"></i><span>${v.length<=31?d.slice(8)+'/'+d.slice(5,7):''}</span></div>`).join('');
+  el.querySelectorAll('i[data-h]').forEach(i=>i.style.height=Math.max(2,i.dataset.h)+'%');
+}
+const dClique=$('#d-clique');
+function abreClique(id){
+  const c=cliques.find(x=>String(x.id)===String(id)); if(!c) return;
+  $('#dc-tit').textContent=(c.nome||'Sem nome')+' · '+quando(c.em);
+  const linhas=[['Botão',c.botao],['Plano / produto',c.item],['E-mail',c.email],['Data de nascimento',c.nascimento],['CPF',c.cpf],['Gênero',c.genero],['Veio de',c.origem],['Aparelho',c.aparelho+' · '+c.navegador],['Já tinha vindo?',+c.retorno?'Sim':'Primeira vez']].filter(x=>x[1]);
+  $('#dc-dados').innerHTML=linhas.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
+  $('#dc-msg').textContent=c.mensagem||'(mensagem não registrada)';
+  dClique.showModal();
+}
+$('#t-cliques').addEventListener('click',e=>{const r=e.target.closest('[data-clique]');if(r)abreClique(r.dataset.clique)});
+$('#t-cliques').addEventListener('keydown',e=>{const r=e.target.closest('[data-clique]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();abreClique(r.dataset.clique)}});
+$('#dc-fecha').addEventListener('click',()=>dClique.close());
 function desenhaTabela(){
   const q=$('#busca').value.trim().toLowerCase();
-  const l=cliques.filter(c=>!q||[c.nome,c.botao,c.item,c.origem,c.aparelho].join(' ').toLowerCase().includes(q));
-  $('#t-cliques').innerHTML=l.slice(0,1000).map(c=>`<tr><td>${esc(quando(c.em))}</td><td><b>${esc(c.nome||'—')}</b></td><td>${esc(c.botao)}</td><td>${esc(c.item||'—')}</td><td><span class="tag">${esc(c.origem)}</span></td><td>${esc(c.aparelho)} · ${esc(c.navegador)}</td><td>${+c.retorno?'Sim':'Primeira vez'}</td></tr>`).join('');
+  const l=cliques.filter(c=>!q||[c.nome,c.email,c.botao,c.item,c.origem,c.aparelho].join(' ').toLowerCase().includes(q));
+  $('#t-cliques').innerHTML=l.slice(0,1000).map(c=>`<tr data-clique="${esc(c.id)}" tabindex="0"><td>${esc(quando(c.em))}</td><td><b>${esc(c.nome||'—')}</b></td><td>${esc(c.email||'—')}</td><td>${esc(c.botao)}</td><td>${esc(c.item||'—')}</td><td><span class="tag">${esc(c.origem)}</span></td><td>${esc(c.aparelho)} · ${esc(c.navegador)}</td><td>${+c.retorno?'Sim':'Primeira vez'}</td></tr>`).join('');
   $('#sem-cliques').hidden=l.length>0;
 }
 
@@ -126,7 +147,7 @@ function linhaPlano(p={}){
 function linhaHora(h={}){const d=document.createElement('div');d.className='linha-hora';d.innerHTML=`<input data-k="d" maxlength="40" placeholder="Dia (ex.: Sexta)" value="${esc(h.d)}" aria-label="Dia"><input data-k="h" maxlength="60" placeholder="Horário (ex.: 9h30 às 20h)" value="${esc(h.h)}" aria-label="Horário"><div class="ordem-bts"><button type="button" data-rm aria-label="Tirar linha">✕</button></div>`;return d}
 async function carregaSite(){
   let c;try{c=await api('config')}catch(e){return toast(e.message,1)}
-  ['whatsapp','instagram','endereco','bairro','mapa'].forEach(k=>fSite[k].value=c[k]||'');
+  ['whatsapp','instagram','endereco','bairro','mapa','avisoEmail'].forEach(k=>fSite[k].value=c[k]||'');
   $('#planos-ed').replaceChildren(...(c.planos||[]).map(linhaPlano));
   $('#horas-ed').replaceChildren(...(c.horarios||[]).map(linhaHora));
   capa=c.capa||'';prev($('#capa-prev'),capa);
@@ -143,7 +164,7 @@ $('#capa-arq').addEventListener('change',async e=>{try{toast('Enviando foto…')
 $('#capa-tira').addEventListener('click',()=>{capa='';prev($('#capa-prev'),'')});
 fSite.addEventListener('submit',async e=>{
   e.preventDefault();
-  const d=Object.fromEntries(['whatsapp','instagram','endereco','bairro','mapa'].map(k=>[k,fSite[k].value.trim()]));
+  const d=Object.fromEntries(['whatsapp','instagram','endereco','bairro','mapa','avisoEmail'].map(k=>[k,fSite[k].value.trim()]));
   d.planos=$$('#planos-ed .linha-plano').map(ler);d.horarios=$$('#horas-ed .linha-hora').map(ler);d.capa=capa;
   try{await api('config_salvar',d);toast('Salvo! O site já está atualizado.')}catch(x){toast(x.message,1)}
 });

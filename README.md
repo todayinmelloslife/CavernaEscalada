@@ -7,7 +7,7 @@ Site de uma página no estilo do Instagram da Caverna, com painel do administrad
 - **Botões dos planos**: pedem nome, data de nascimento, CPF, gênero e (quando tem) com/sem equipamento, e mandam “quero fechar o plano …” com os dados.
 - **Produtos**: “Quero esse” manda “tenho interesse no produto …”.
 - **Painel** (`/admin/`): quem clicou (nome, botão, plano, de onde veio, aparelho, se já tinha vindo), visitas, planilha; cadastro de produtos com foto; planos, preços, horários, WhatsApp, endereço e foto de capa.
-- **Privacidade**: CPF e data de nascimento vão só para o WhatsApp, o site não guarda. Cookies de visitante só depois de “Aceitar”.
+- **Dados**: cada clique guarda nome, botão, origem, aparelho e (nos planos) e-mail, nascimento, CPF, gênero e a mensagem, criptografados no banco; o painel mostra tudo e pode avisar por e-mail a cada clique. Cookies de visitante só depois de “Aceitar”.
 
 ## Publicar na Hostinger
 1. hPanel → Bancos de dados MySQL → criar banco + usuário.

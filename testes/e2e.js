@@ -59,7 +59,13 @@ const ok=(c,m)=>{if(!c){console.error('FALHOU: '+m);process.exitCode=1}else cons
   const linhas=await a.$$eval('#t-cliques tr',t=>t.map(r=>r.innerText));
   ok(linhas.some(l=>l.includes('Ana Teste')&&l.includes('Mensal · com equipamento')&&l.includes('instagram')),'clique do plano aparece no painel com nome e origem');
   ok(linhas.some(l=>l.includes('Início · Quero experimentar')),'clique geral aparece no painel');
-  ok(!(await a.content()).includes('529.982'),'CPF não aparece no painel');
+  ok(linhas.some(l=>l.includes('ana@teste.com')),'e-mail aparece na lista do painel');
+  await a.click('#t-cliques tr:has-text("Mensal")');
+  const det=await a.textContent('#d-clique');
+  ok(det.includes('529.982.247-25')&&det.includes('20/04/1995')&&det.includes('Feminino'),'detalhe mostra CPF, nascimento e gênero');
+  ok((await a.textContent('#dc-msg')).includes('quero fechar o plano Mensal'),'detalhe mostra a mensagem completa');
+  await a.click('#dc-fecha');
+  ok(await a.isVisible('#g-dias .dia'),'gráfico de cliques por dia aparece');
   ok(linhas.some(l=>l.includes('Celular · Instagram')),'aparelho e navegador detectados');
 
   await a.click('[data-aba=produtos]'); await a.click('#novo-prod');

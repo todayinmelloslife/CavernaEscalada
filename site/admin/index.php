@@ -64,6 +64,7 @@ header('Cache-Control: no-store'); header('X-Robots-Tag: noindex, nofollow');
    </div>
   </div>
   <div class="kpis" id="kpis"></div>
+  <div class="caixa"><h2>Cliques por dia</h2><div id="g-dias" class="dias"></div></div>
   <div class="paineis">
    <div class="caixa"><h2>Botões mais clicados</h2><div id="g-botao" class="barras"></div></div>
    <div class="caixa"><h2>Planos pedidos</h2><div id="g-plano" class="barras"></div></div>
@@ -72,10 +73,10 @@ header('Cache-Control: no-store'); header('X-Robots-Tag: noindex, nofollow');
   </div>
   <div class="caixa">
    <div class="lista-topo"><h2>Lista de cliques</h2><input type="search" id="busca" placeholder="Procurar nome, plano, origem…" aria-label="Procurar"></div>
-   <div class="tabela-rola"><table><thead><tr><th>Quando</th><th>Nome</th><th>Botão</th><th>Plano / produto</th><th>Veio de</th><th>Aparelho</th><th>Já tinha vindo?</th></tr></thead><tbody id="t-cliques"></tbody></table></div>
+   <div class="tabela-rola"><table><thead><tr><th>Quando</th><th>Nome</th><th>E-mail</th><th>Botão</th><th>Plano / produto</th><th>Veio de</th><th>Aparelho</th><th>Já tinha vindo?</th></tr></thead><tbody id="t-cliques"></tbody></table></div>
    <p class="vazio" id="sem-cliques" hidden>Nenhum clique nesse período ainda.</p>
   </div>
-  <p class="nota">Nome, botão, origem e aparelho vêm do formulário e dos cookies de quem aceitou. CPF e data de nascimento vão só para o WhatsApp e não ficam guardados aqui.</p>
+  <p class="nota">Clique numa linha para ver a mensagem completa e todos os dados da pessoa. E-mail, nascimento, CPF, gênero e mensagem ficam criptografados no banco e só aparecem aqui dentro do painel.</p>
  </section>
 
  <section class="aba" id="aba-produtos" hidden>
@@ -105,6 +106,7 @@ header('Cache-Control: no-store'); header('X-Robots-Tag: noindex, nofollow');
     <label>Endereço<input name="endereco"></label>
     <label>Bairro e cidade<input name="bairro"></label>
     <label class="inteira">Link do mapa<input name="mapa" type="url"></label>
+    <label class="inteira">E-mail para receber aviso a cada clique <small>(deixe vazio para não receber)</small><input name="avisoEmail" type="email"></label>
    </div>
    <div class="caixa">
     <h2>Foto de capa</h2>
@@ -133,6 +135,13 @@ header('Cache-Control: no-store'); header('X-Robots-Tag: noindex, nofollow');
  </section>
 </div>
 
+<dialog id="d-clique"><div class="d-clique">
+  <h2 id="dc-tit">Clique</h2>
+  <dl id="dc-dados"></dl>
+  <h3>Mensagem enviada no WhatsApp</h3>
+  <div class="dc-msg" id="dc-msg"></div>
+  <div class="d-bts"><span></span><button type="button" class="bt" id="dc-fecha">Fechar</button></div>
+</div></dialog>
 <dialog id="d-prod">
  <form id="f-prod" method="dialog">
   <h2 id="d-prod-tit">Produto</h2>

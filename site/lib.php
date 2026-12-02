@@ -112,6 +112,9 @@ function senha_ok(string $p): ?string {
   if (!preg_match('/\d/',$p)||!preg_match('/[A-Za-z]/',$p)) return 'Use letras e números na senha.';
   return null;
 }
+function chave(): string { return sodium_crypto_generichash('caverna-dados|'.(cfg()['sal']??''),'',SODIUM_CRYPTO_SECRETBOX_KEYBYTES); }
+function cifra(array $d): string { $n=random_bytes(SODIUM_CRYPTO_SECRETBOX_NONCEBYTES); return base64_encode($n.sodium_crypto_secretbox(json_encode($d,JSON_UNESCAPED_UNICODE),$n,chave())); }
+function decifra(?string $s): array { if (!$s) return []; $b=base64_decode($s,true); if ($b===false||strlen($b)<40) return []; $r=sodium_crypto_secretbox_open(substr($b,24),substr($b,0,24),chave()); return $r===false?[]:(json_decode($r,true)?:[]); }
 function produtos(bool $todos=false): array {
   try { return q('SELECT id,nome,preco,descricao,foto,ativo,ordem FROM produtos'.($todos?'':' WHERE ativo=1').' ORDER BY ordem,nome')->fetchAll(); } catch (Throwable $e) { return []; }
 }
