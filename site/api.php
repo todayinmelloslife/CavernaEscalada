@@ -107,6 +107,11 @@ switch ($a) {
     if ($id!==''&&preg_match('/^[a-z0-9]{24}$/',$id)&&q('SELECT 1 FROM produtos WHERE id=?',[$id])->fetch()) q('UPDATE produtos SET nome=?,preco=?,descricao=?,foto=?,ativo=?,ordem=? WHERE id=?',[...$v,$id]);
     else { $id=rid(); q('INSERT INTO produtos (nome,preco,descricao,foto,ativo,ordem,id,criado_em) VALUES (?,?,?,?,?,?,?,?)',[...$v,$id,agora()]); }
     out(['ok'=>true,'id'=>$id]);
+  case 'clique_apagar':
+    $d=corpo(); $id=(int)($d['id']??0); $vis=(string)($d['visitante']??'');
+    if ($vis!==''&&preg_match('/^[a-z0-9]{24}$/',$vis)) $n=q('DELETE FROM cliques WHERE visitante=?',[$vis])->rowCount();
+    else $n=q('DELETE FROM cliques WHERE id=?',[$id])->rowCount();
+    out(['ok'=>true,'apagados'=>$n]);
   case 'produto_excluir':
     $d=corpo(); q('DELETE FROM produtos WHERE id=?',[(string)($d['id']??'')]); out(['ok'=>true]);
   case 'foto': if (!$post) erro('método inválido',405); out(['id'=>foto_salva()]);

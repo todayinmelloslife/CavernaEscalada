@@ -75,8 +75,11 @@ const dClique=$('#d-clique');
 const ckc=c=>c.cookies||{}, br=d=>d?d.split('-').reverse().join('/'):'';
 function celCookie(c){const k=ckc(c),a=k.aceitou||(c.visitante?'sim':'—'),n=c.visitante?cliques.filter(x=>x.visitante===c.visitante).length:0;
   return `<span class="tag ${a==='sim'?'t-sim':'t-nao'}">${a==='sim'?'Aceitou':a==='não'?'Recusou':a==='—'?'—':'Não respondeu'}</span>${c.visitante?`<br><small class="cod" title="Código do visitante">#${esc(c.visitante.slice(0,6))}</small>`:''}${k.primeiraVisita?`<br><small>1ª visita ${esc(br(k.primeiraVisita))}</small>`:''}${n>1?`<br><small>${n} cliques</small>`:''}${+c.retorno?'<br><small>voltou</small>':''}`}
+let cAberto=null;
 function abreClique(id){
-  const c=cliques.find(x=>String(x.id)===String(id)); if(!c) return;
+  const c=cliques.find(x=>String(x.id)===String(id)); if(!c) return; cAberto=c;
+  const n=c.visitante?cliques.filter(x=>x.visitante===c.visitante).length:1;
+  $('#dc-apaga-todos').hidden=n<2; $('#dc-apaga-todos').textContent='Apagar os '+n+' cliques dessa pessoa';
   $('#dc-tit').textContent=(c.nome||'Sem nome')+' · '+quando(c.em);
   const linhas=[['Botão',c.botao],['Plano / produto',c.item],['E-mail',c.email],['Data de nascimento',c.nascimento],['CPF',c.cpf],['Gênero',c.genero],['Veio de',c.origem],['Aparelho',c.aparelho+' · '+c.navegador],['Já tinha vindo?',+c.retorno?'Sim':'Primeira vez'],['Aceitou cookies?',ckc(c).aceitou],['Código do visitante',c.visitante],['Cliques dessa pessoa',c.visitante?String(cliques.filter(x=>x.visitante===c.visitante).length):''],['Primeira visita',br(ckc(c).primeiraVisita)],['Chegou pela 1ª vez por',ckc(c).primeiraOrigem],['Visita anterior',br(ckc(c).visitaAnterior)],['Página de entrada',ckc(c).paginaEntrada]].filter(x=>x[1]);
   $('#dc-dados').innerHTML=linhas.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
@@ -86,6 +89,13 @@ function abreClique(id){
 $('#t-cliques').addEventListener('click',e=>{const r=e.target.closest('[data-clique]');if(r)abreClique(r.dataset.clique)});
 $('#t-cliques').addEventListener('keydown',e=>{const r=e.target.closest('[data-clique]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();abreClique(r.dataset.clique)}});
 $('#dc-fecha').addEventListener('click',()=>dClique.close());
+async function apagaClique(todos){
+  const c=cAberto; if(!c) return;
+  if(!confirm(todos?'Apagar todos os cliques de '+(c.nome||'essa pessoa')+'? Isso não tem volta.':'Apagar este clique de '+(c.nome||'sem nome')+'? Isso não tem volta.')) return;
+  try{const r=await api('clique_apagar',todos?{visitante:c.visitante}:{id:+c.id});dClique.close();toast(r.apagados>1?r.apagados+' cliques apagados':'Clique apagado');carregaCliques()}catch(x){toast(x.message,1)}
+}
+$('#dc-apaga').addEventListener('click',()=>apagaClique(false));
+$('#dc-apaga-todos').addEventListener('click',()=>apagaClique(true));
 function desenhaTabela(){
   const q=$('#busca').value.trim().toLowerCase();
   const l=cliques.filter(c=>!q||[c.nome,c.email,c.botao,c.item,c.origem,c.aparelho,c.visitante].join(' ').toLowerCase().includes(q));

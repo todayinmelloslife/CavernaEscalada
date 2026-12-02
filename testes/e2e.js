@@ -66,6 +66,10 @@ const ok=(c,m)=>{if(!c){console.error('FALHOU: '+m);process.exitCode=1}else cons
   ok((await a.textContent('#dc-msg')).includes('quero fechar o plano Mensal'),'detalhe mostra a mensagem completa');
   ok(det.includes('Aceitou cookies?')&&det.includes('Chegou pela 1ª vez por')&&det.includes('instagram'),'detalhe mostra os cookies');
   await a.click('#dc-fecha');
+  const antes=(await a.$$('#t-cliques tr')).length;
+  await a.click('#t-cliques tr:has-text("Início")');
+  a.once('dialog',x=>x.accept()); await a.click('#dc-apaga'); await a.waitForTimeout(700);
+  ok((await a.$$('#t-cliques tr')).length===antes-1,'apagar um clique tira ele da lista');
   ok(await a.isVisible('#g-dias .dia'),'gráfico de cliques por dia aparece');
   ok(linhas.some(l=>l.includes('Celular · Instagram')),'aparelho e navegador detectados');
   ok(linhas.some(l=>l.includes('Aceitou')&&l.includes('1ª visita')&&/#[a-z0-9]{6}/.test(l)),'coluna de cookies mostra aceite, código e 1ª visita');

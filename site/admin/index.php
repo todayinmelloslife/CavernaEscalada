@@ -12,7 +12,7 @@ header('Cache-Control: no-store'); header('X-Robots-Tag: noindex, nofollow');
 <title>Painel · Caverna</title>
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/admin.css?v=3">
-<script src="../assets/admin.js?v=3" defer></script>
+<script src="../assets/admin.js?v=4" defer></script>
 </head>
 <body>
 <main class="login-pg" id="tela-login" hidden>
@@ -108,7 +108,7 @@ header('Cache-Control: no-store'); header('X-Robots-Tag: noindex, nofollow');
   <dl id="dc-dados"></dl>
   <h3>Mensagem enviada no WhatsApp</h3>
   <div class="dc-msg" id="dc-msg"></div>
-  <div class="d-bts"><span></span><button type="button" class="bt" id="dc-fecha">Fechar</button></div>
+  <div class="d-bts"><button type="button" class="bt perigo" id="dc-apaga">Apagar este clique</button><button type="button" class="bt perigo" id="dc-apaga-todos" hidden>Apagar todos dessa pessoa</button><span></span><button type="button" class="bt" id="dc-fecha">Fechar</button></div>
 </div></dialog>
 <dialog id="d-prod">
  <form id="f-prod" method="dialog">
