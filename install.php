@@ -13,7 +13,7 @@ if (!$feito&&$_SERVER['REQUEST_METHOD']==='POST') {
     if (!preg_match('/^[a-z0-9._-]{3,30}$/',$un)) throw new Exception('Usuário: 3 a 30 letras minúsculas, números, ponto ou traço.');
     $pdo=new PDO("mysql:host={$c['host']};dbname={$c['name']};charset=utf8mb4",$c['user'],$c['pass'],[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]);
     foreach (array_filter(array_map('trim',explode(';',file_get_contents(__DIR__.'/schema.sql')))) as $sql) $pdo->exec($sql);
-    $dono=$pdo->query('SELECT id,usuario,senha FROM admins ORDER BY criado_em LIMIT 1')->fetch(PDO::FETCH_ASSOC);
+    $dono=$pdo->query('SELECT id,usuario,senha FROM admins WHERE dono=1 ORDER BY criado_em LIMIT 1')->fetch(PDO::FETCH_ASSOC);
     if ($dono) {
       $reconecta=true;
       if (!($un===$dono['usuario']&&password_verify($pw,$dono['senha']))) throw new Exception('Esse banco já tem o site instalado. Para reconectar, use o mesmo usuário e senha do painel.');
@@ -24,7 +24,7 @@ if (!$feito&&$_SERVER['REQUEST_METHOD']==='POST') {
     }
     $dest=@is_writable(dirname(__DIR__))?dirname(__DIR__).'/caverna-config.php':__DIR__.'/config.php';
     if (!@is_writable(dirname($dest))) throw new Exception('A pasta do site não aceita gravação. No Gerenciador de arquivos, deixe a pasta com permissão 755.');
-    if (!$reconecta) $pdo->prepare('INSERT INTO admins (id,usuario,nome,senha,criado_em) VALUES (?,?,?,?,UTC_TIMESTAMP())')->execute([rid(),$un,$nm,password_hash($pw,HASH)]);
+    if (!$reconecta) $pdo->prepare('INSERT INTO admins (id,usuario,nome,senha,dono,criado_em) VALUES (?,?,?,?,1,UTC_TIMESTAMP())')->execute([rid(),$un,$nm,password_hash($pw,HASH)]);
     if (file_put_contents($dest,"<?php\nreturn ".var_export($c,true).";\n",LOCK_EX)===false) throw new Exception('Não consegui salvar a configuração (permissão de pasta).');
     @chmod($dest,0600); up_dir(); $ok=true;
   } catch (PDOException $e) { $msg='O banco recusou a conexão. Confira nome do banco, usuário e senha em hPanel → Bancos de dados (na Hostinger eles começam com u123456789_). Servidor: localhost.'; }

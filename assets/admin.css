@@ -118,3 +118,13 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
 
 @media (max-width:900px){.linha-plano{grid-template-columns:1fr 1fr}.linha-plano .larga{grid-column:1/-1}.duas-col{grid-template-columns:1fr}}
 @media (max-width:520px){.ver{display:none}.linha2{grid-template-columns:1fr}.foto-ed{flex-direction:column;align-items:flex-start}.capa-prev{width:100%}}
+.link{background:none;border:0;color:var(--cinza);font-weight:700;font-size:14px;cursor:pointer;padding:8px;text-decoration:underline}
+.link:hover{color:var(--laranja)}
+.ok{margin:0;background:rgba(47,172,102,.2);border:2px solid var(--verde);border-radius:14px;padding:10px 14px;font-weight:700;font-size:14px}
+.lista-equipe{display:flex;flex-direction:column}
+.pessoa{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--linha)}
+.pessoa .muted{color:var(--cinza);font-size:13px}
+.pessoa-bts{display:flex;gap:8px}
+.tag.aguarda{border-color:var(--rosa)}
+#aba-conta{align-items:flex-start}
+#equipe{width:100%;max-width:760px}

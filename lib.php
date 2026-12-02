@@ -76,8 +76,8 @@ function sessao(): void {
 function admin(): array {
   sessao();
   if (empty($_SESSION['uid'])) erro('não autenticado',401);
-  $r=q('SELECT id,usuario,nome,sess_ver FROM admins WHERE id=?',[$_SESSION['uid']])->fetch();
-  if (!$r||(int)$r['sess_ver']!==(int)($_SESSION['sv']??-1)) { $_SESSION=[]; erro('sessão encerrada, entre de novo',401); }
+  $r=q('SELECT id,usuario,nome,sess_ver,dono,pendente FROM admins WHERE id=?',[$_SESSION['uid']])->fetch();
+  if (!$r||$r['pendente']||(int)$r['sess_ver']!==(int)($_SESSION['sv']??-1)) { $_SESSION=[]; erro('sessão encerrada, entre de novo',401); }
   return $r;
 }
 function origem_ok(): bool {

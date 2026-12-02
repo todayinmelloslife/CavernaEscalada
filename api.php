@@ -66,12 +66,27 @@ if ($a==='login'&&$post) {
   if (!https()&&!local()) erro('Entre pelo endereço com https://',403);
   $d=corpo(); $u=strtolower(txt($d['usuario']??'',40)); $s=(string)($d['senha']??'');
   if (!limite('l:'.iph(),8,900)||!limite('u:'.$u,10,900)) erro('Muitas tentativas. Espere 15 minutos.',429);
-  $r=q('SELECT id,nome,senha,sess_ver FROM admins WHERE usuario=?',[$u])->fetch();
+  $r=q('SELECT id,nome,senha,sess_ver,pendente FROM admins WHERE usuario=?',[$u])->fetch();
   if (!$r||!password_verify($s,$r['senha'])) { if (!$r) password_hash($s,HASH); erro('Usuário ou senha incorretos.',401); }
+  if ($r['pendente']) erro('Seu pedido de acesso ainda não foi aprovado. Avise a administradora.',403);
   if (password_needs_rehash($r['senha'],HASH)) q('UPDATE admins SET senha=? WHERE id=?',[password_hash($s,HASH),$r['id']]);
   session_regenerate_id(true);
   $_SESSION=['uid'=>$r['id'],'nome'=>$r['nome'],'sv'=>(int)$r['sess_ver'],'ini'=>time(),'vis'=>time(),'csrf'=>bin2hex(random_bytes(24))];
   out(['ok'=>true,'nome'=>$r['nome'],'csrf'=>$_SESSION['csrf']]);
+}
+
+if ($a==='cadastro'&&$post) {
+  sessao(); if (!origem_ok()) erro('origem não permitida',403);
+  if (!https()&&!local()) erro('Entre pelo endereço com https://',403);
+  $d=corpo(); $un=strtolower(txt($d['usuario']??'',30)); $nm=txt($d['nome']??'',80); $pw=(string)($d['senha']??'');
+  if (!limite('s:'.iph(),5,3600)) erro('Muitos pedidos. Tente mais tarde.',429);
+  if ($nm==='') erro('Informe seu nome.');
+  if (!preg_match('/^[a-z0-9._-]{3,30}$/',$un)) erro('Usuário: 3 a 30 letras minúsculas, números, ponto ou traço.');
+  if ($m=senha_ok($pw)) erro($m);
+  if ((int)q('SELECT COUNT(*) c FROM admins WHERE pendente=1')->fetch()['c']>=20) erro('Muitos pedidos aguardando. Fale com a administradora.',429);
+  if (q('SELECT 1 FROM admins WHERE usuario=?',[$un])->fetch()) erro('Esse usuário já existe. Escolha outro.');
+  q('INSERT INTO admins (id,usuario,nome,senha,dono,pendente,criado_em) VALUES (?,?,?,?,0,1,?)',[rid(),$un,$nm,password_hash($pw,HASH),agora()]);
+  out(['ok'=>true]);
 }
 
 $eu=admin();
@@ -85,6 +100,14 @@ switch ($a) {
     if ($m=senha_ok((string)($d['nova']??''))) erro($m);
     q('UPDATE admins SET senha=?,sess_ver=sess_ver+1 WHERE id=?',[password_hash((string)$d['nova'],HASH),$eu['id']]);
     $_SESSION['sv']=(int)$eu['sess_ver']+1; out(['ok'=>true]);
+  case 'equipe':
+    out(['dono'=>(bool)$eu['dono'],'eu'=>$eu['id'],'pessoas'=>$eu['dono']?q('SELECT id,usuario,nome,dono,pendente,criado_em FROM admins ORDER BY pendente DESC,criado_em')->fetchAll():[]]);
+  case 'aprovar': case 'tirar':
+    if (!$eu['dono']) erro('Só a dona pode fazer isso.',403);
+    $d=corpo(); $id=(string)($d['id']??''); $t=q('SELECT dono FROM admins WHERE id=?',[$id])->fetch();
+    if (!$t||$t['dono']||$id===$eu['id']) erro('Pessoa não encontrada.');
+    if ($a==='aprovar') q('UPDATE admins SET pendente=0,sess_ver=sess_ver+1 WHERE id=?',[$id]); else q('DELETE FROM admins WHERE id=? AND dono=0',[$id]);
+    out(['ok'=>true]);
   case 'cliques':
     $de=preg_match('/^\d{4}-\d{2}-\d{2}$/',$_GET['de']??'')?$_GET['de']:gmdate('Y-m-d',time()-30*86400);
     $ate=preg_match('/^\d{4}-\d{2}-\d{2}$/',$_GET['ate']??'')?$_GET['ate']:gmdate('Y-m-d',time()+86400);
