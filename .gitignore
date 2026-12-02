@@ -1,0 +1,6 @@
+caverna-config.php
+site/config.php
+site/uploads/
+caverna-uploads/
+node_modules/
+*.log
