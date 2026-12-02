@@ -11,8 +11,8 @@ header('Cache-Control: no-store'); header('X-Robots-Tag: noindex, nofollow');
 <meta name="robots" content="noindex,nofollow">
 <title>Painel · Caverna</title>
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/admin.css?v=1">
-<script src="../assets/admin.js?v=1" defer></script>
+<link rel="stylesheet" href="../assets/admin.css?v=3">
+<script src="../assets/admin.js?v=3" defer></script>
 </head>
 <body>
 <main class="login-pg" id="tela-login" hidden>
@@ -57,7 +57,7 @@ header('Cache-Control: no-store'); header('X-Robots-Tag: noindex, nofollow');
   </div>
   <div class="caixa">
    <div class="lista-topo"><h2>Lista de cliques</h2><input type="search" id="busca" placeholder="Procurar nome, plano, origem…" aria-label="Procurar"></div>
-   <div class="tabela-rola"><table><thead><tr><th>Quando</th><th>Nome</th><th>E-mail</th><th>Botão</th><th>Plano / produto</th><th>Veio de</th><th>Aparelho</th><th>Já tinha vindo?</th></tr></thead><tbody id="t-cliques"></tbody></table></div>
+   <div class="tabela-rola"><table><thead><tr><th>Quando</th><th>Nome</th><th>E-mail</th><th>Botão</th><th>Plano / produto</th><th>Veio de</th><th>Aparelho</th><th>Cookies</th></tr></thead><tbody id="t-cliques"></tbody></table></div>
    <p class="vazio" id="sem-cliques" hidden>Nenhum clique nesse período ainda.</p>
   </div>
   <p class="nota">Clique numa linha para ver a mensagem completa e todos os dados da pessoa. E-mail, nascimento, CPF, gênero e mensagem ficam criptografados no banco e só aparecem aqui dentro do painel.</p>

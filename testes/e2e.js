@@ -64,9 +64,11 @@ const ok=(c,m)=>{if(!c){console.error('FALHOU: '+m);process.exitCode=1}else cons
   const det=await a.textContent('#d-clique');
   ok(det.includes('529.982.247-25')&&det.includes('20/04/1995')&&det.includes('Feminino'),'detalhe mostra CPF, nascimento e gênero');
   ok((await a.textContent('#dc-msg')).includes('quero fechar o plano Mensal'),'detalhe mostra a mensagem completa');
+  ok(det.includes('Aceitou cookies?')&&det.includes('Chegou pela 1ª vez por')&&det.includes('instagram'),'detalhe mostra os cookies');
   await a.click('#dc-fecha');
   ok(await a.isVisible('#g-dias .dia'),'gráfico de cliques por dia aparece');
   ok(linhas.some(l=>l.includes('Celular · Instagram')),'aparelho e navegador detectados');
+  ok(linhas.some(l=>l.includes('Aceitou')&&l.includes('1ª visita')&&/#[a-z0-9]{6}/.test(l)),'coluna de cookies mostra aceite, código e 1ª visita');
 
   await a.click('[data-aba=produtos]'); await a.click('#novo-prod');
   await a.fill('#f-prod [name=nome]','Camiseta <b>Caverna</b>'); await a.fill('#f-prod [name=preco]','89,90'); await a.fill('#f-prod [name=descricao]','Algodão, preta, logo na frente.');

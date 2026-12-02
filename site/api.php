@@ -57,8 +57,10 @@ if ($a==='clique'&&$post) {
   $pes['mensagem']=str_replace(' | ',"\n",$pes['mensagem']);
   if ($pes['email']!==''&&!filter_var($pes['email'],FILTER_VALIDATE_EMAIL)) $pes['email']='';
   $nome=txt($d['nome']??'',80); $botao=txt($d['botao']??'',60)?:'?'; $item=txt($d['item']??'',120); $orig=origem_txt($d['origem']??'');
-  q('INSERT INTO cliques (em,tipo,botao,item,nome,origem,aparelho,navegador,visitante,retorno,dados) VALUES (?,?,?,?,?,?,?,?,?,?,?)',
-    [agora(),$tipo,$botao,$item,$nome,$orig,$ap,$nv,$vis,!empty($d['retorno'])?1:0,cifra(array_filter($pes,fn($x)=>$x!==''))]);
+  $ck=is_array($d['cookies']??null)?$d['cookies']:[];
+  $ck=['aceitou'=>in_array($ck['aceitou']??'',['sim','não','não respondeu'],true)?$ck['aceitou']:'não respondeu','primeiraOrigem'=>($ck['primeiraOrigem']??'')!==''?origem_txt($ck['primeiraOrigem']):'','primeiraVisita'=>preg_match('/^\d{4}-\d{2}-\d{2}$/',(string)($ck['primeiraVisita']??''))?$ck['primeiraVisita']:'','visitaAnterior'=>preg_match('/^\d{4}-\d{2}-\d{2}$/',(string)($ck['visitaAnterior']??''))?$ck['visitaAnterior']:'','paginaEntrada'=>txt($ck['paginaEntrada']??'',120)];
+  q('INSERT INTO cliques (em,tipo,botao,item,nome,origem,aparelho,navegador,visitante,retorno,dados,cookies) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',
+    [agora(),$tipo,$botao,$item,$nome,$orig,$ap,$nv,$vis,!empty($d['retorno'])?1:0,cifra(array_filter($pes,fn($x)=>$x!=='')),json_encode($ck,JSON_UNESCAPED_UNICODE)]);
   aviso_email($tipo,$nome,$botao,$item,$orig,$ap,$pes['email']);
   out(['ok'=>true]);
 }
@@ -92,8 +94,8 @@ switch ($a) {
   case 'cliques':
     $de=preg_match('/^\d{4}-\d{2}-\d{2}$/',$_GET['de']??'')?$_GET['de']:gmdate('Y-m-d',time()-30*86400);
     $ate=preg_match('/^\d{4}-\d{2}-\d{2}$/',$_GET['ate']??'')?$_GET['ate']:gmdate('Y-m-d',time()+86400);
-    $c=q('SELECT id,em,tipo,botao,item,nome,origem,aparelho,navegador,visitante,retorno,dados FROM cliques WHERE em>=? AND em<? ORDER BY em DESC LIMIT 5000',[$de.' 03:00:00',gmdate('Y-m-d',strtotime($ate)+86400).' 03:00:00'])->fetchAll();
-    foreach ($c as &$x) { $x+=decifra($x['dados']); unset($x['dados']); } unset($x);
+    $c=q('SELECT id,em,tipo,botao,item,nome,origem,aparelho,navegador,visitante,retorno,dados,cookies FROM cliques WHERE em>=? AND em<? ORDER BY em DESC LIMIT 5000',[$de.' 03:00:00',gmdate('Y-m-d',strtotime($ate)+86400).' 03:00:00'])->fetchAll();
+    foreach ($c as &$x) { $x+=decifra($x['dados']); $x['cookies']=json_decode((string)$x['cookies'],true)?:[]; unset($x['dados']); } unset($x);
     $v=q('SELECT dia,origem,n FROM visitas WHERE dia>=? AND dia<=? ORDER BY dia',[$de,$ate])->fetchAll();
     out(['cliques'=>$c,'visitas'=>$v,'de'=>$de,'ate'=>$ate]);
   case 'produtos': out(['produtos'=>produtos(true)]);
@@ -123,12 +125,12 @@ switch ($a) {
     foreach (['whatsapp'=>$w,'instagram'=>txt($d['instagram']??'',300),'endereco'=>txt($d['endereco']??'',80),'bairro'=>txt($d['bairro']??'',80),'mapa'=>txt($d['mapa']??'',300),'horarios'=>$hs,'planos'=>$ps,'capa'=>$capa] as $k=>$v) grava_ajuste($k,$v);
     out(['ok'=>true]);
   case 'csv':
-    $c=q('SELECT em,tipo,botao,item,nome,origem,aparelho,navegador,retorno,dados FROM cliques ORDER BY em DESC LIMIT 50000')->fetchAll();
+    $c=q('SELECT em,tipo,botao,item,nome,origem,aparelho,navegador,visitante,retorno,dados,cookies FROM cliques ORDER BY em DESC LIMIT 50000')->fetchAll();
     header('Content-Type: text/csv; charset=utf-8'); header('Content-Disposition: attachment; filename="cliques-caverna.csv"'); header('Cache-Control: no-store');
     $f=fopen('php://output','w'); fwrite($f,"\xEF\xBB\xBF");
     $n=fn($s)=>preg_match('/^[=+\-@\t\r]/',(string)$s)?"'".$s:$s;
-    fputcsv($f,['Data e hora (Brasília)','Tipo','Botão','Plano/Produto','Nome','E-mail','Nascimento','CPF','Gênero','Veio de','Aparelho','Navegador','Já tinha vindo','Mensagem'],';');
-    foreach ($c as $r) { $p=decifra($r['dados']); fputcsv($f,[gmdate('d/m/Y H:i',strtotime($r['em'].' UTC')-3*3600),$r['tipo'],$n($r['botao']),$n($r['item']),$n($r['nome']),$n($p['email']??''),$p['nascimento']??'',$p['cpf']??'',$n($p['genero']??''),$n($r['origem']),$r['aparelho'],$r['navegador'],$r['retorno']?'sim':'não',$n($p['mensagem']??'')],';'); }
+    fputcsv($f,['Data e hora (Brasília)','Tipo','Botão','Plano/Produto','Nome','E-mail','Nascimento','CPF','Gênero','Veio de','Aparelho','Navegador','Já tinha vindo','Aceitou cookies','Código do visitante','Primeira visita','Primeira origem','Visita anterior','Página de entrada','Mensagem'],';');
+    foreach ($c as $r) { $p=decifra($r['dados']); fputcsv($f,[gmdate('d/m/Y H:i',strtotime($r['em'].' UTC')-3*3600),$r['tipo'],$n($r['botao']),$n($r['item']),$n($r['nome']),$n($p['email']??''),$p['nascimento']??'',$p['cpf']??'',$n($p['genero']??''),$n($r['origem']),$r['aparelho'],$r['navegador'],$r['retorno']?'sim':'não',($k=json_decode((string)$r['cookies'],true)?:[])['aceitou']??'',$r['visitante'],$k['primeiraVisita']??'',$n($k['primeiraOrigem']??''),$k['visitaAnterior']??'',$n($k['paginaEntrada']??''),$n($p['mensagem']??'')],';'); }
     exit;
 }
 erro('ação desconhecida',404);
