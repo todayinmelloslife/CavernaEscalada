@@ -35,7 +35,7 @@ $seta='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="
 <link rel="preload" href="assets/fontes/montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fontes/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=2">
-<script src="assets/site.js?v=2" defer></script>
+<script src="assets/site.js?v=3" defer></script>
 </head>
 <body data-whats="<?=e($wa)?>">
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -273,13 +273,14 @@ $seta='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="
   <label>Seu nome<input name="nome" autocomplete="name" maxlength="80" required></label>
   <div id="m-extra" hidden>
    <label>Data de nascimento<input name="nasc" type="date" min="1920-01-01"></label>
+   <label>E-mail<input name="email" type="email" autocomplete="email" maxlength="120" placeholder="voce@email.com"></label>
    <label>CPF<input name="cpf" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="000.000.000-00"></label>
    <label>Gênero<select name="genero"><option value="">Escolha</option><option>Feminino</option><option>Masculino</option><option>Não-binário</option><option>Prefiro não dizer</option></select></label>
    <fieldset id="m-eq" hidden><legend>Equipamento</legend>
     <label class="radio"><input type="radio" name="eq" value="sem" checked> Tenho o meu</label>
     <label class="radio"><input type="radio" name="eq" value="com"> Quero emprestado</label>
    </fieldset>
-   <p class="aviso-lgpd">Seus dados vão direto para o WhatsApp da Caverna. O site não guarda seu CPF nem sua data de nascimento.</p>
+   <p class="aviso-lgpd">Seus dados vão direto para o WhatsApp da Caverna. O site não guarda seu CPF, e-mail nem data de nascimento.</p>
   </div>
   <p class="m-erro" id="m-erro" role="alert"></p>
   <button class="pill-bt verde grande cheio" type="submit"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .3-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>Abrir o WhatsApp</button>
