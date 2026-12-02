@@ -18,3 +18,11 @@ Leia o `README.md`. Código compacto, sem comentários desnecessários.
 
 ## Segurança
 CSP sem inline (nada de `style=""` nem `<script>` inline), todo dado com `e()`/`esc()`, POST do painel com `X-CSRF` + origem, login com limite de tentativas e Argon2id, fotos reprocessadas pelo GD.
+
+## Painel: contas
+Igual à Central da loja: a conta criada no `install.php` é a **dona** (`admins.dono=1`). Outras pessoas usam “Criar conta” na tela de entrada → ficam `pendente=1` e só entram depois que a dona aprova em Conta → Equipe (aprovar / recusar / tirar acesso). Teste: `testes/equipe.js`.
+
+## Publicação (Hostinger u437468182, cavernaescalada.com.br)
+- Banco: `u437468182_caverna` (usuário igual), host `localhost`.
+- Sem Git ligado no hPanel: publicar com zip da pasta `site/` → `hosting_files_generate-upload-url` (TUS) → `hosting_websites_deploy-static-site-archive`. Isso substitui o `public_html`; config e fotos ficam fora dele (`../caverna-config.php`, `../caverna-uploads/`).
+- O ramo `deploy` (= `git subtree split --prefix site`) serve para ligar o deploy automático pelo Git no hPanel.
