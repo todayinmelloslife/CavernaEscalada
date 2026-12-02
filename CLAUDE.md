@@ -13,11 +13,11 @@ Leia o `README.md`. Código compacto, sem comentários desnecessários.
 - Visual: o mais parecido possível com os posts do Instagram (fundo preto, faixas vermelho/laranja inclinadas, pílulas com bolinha colorida, número grosso serifado, selo da logo girado). Cores: #f4f4ef #fb691e #7349f5 #6a1908 #6717a0 #fd44a6 #2fac66 #000.
 - Botões gerais: só nome → “Oi, Caverna! Me chamo X, vim pelo site e quero conhecer a Caverna.”
 - Planos: nome, nascimento, CPF (validado), gênero, com/sem equipamento → “quero fechar o plano …” com os dados.
-- Painel guarda nome, botão, item, origem (utm/referrer, cookie `cv_src` de primeira visita), aparelho, navegador, visitante (`cv_id`), retorno. Nos planos, e-mail, nascimento, CPF, gênero e a mensagem completa ficam em `cliques.dados`, **criptografados** (sodium secretbox, chave derivada de `sal` da config — sem a config o banco não lê). Aviso opcional por e-mail (`ajustes.avisoEmail`) nunca leva CPF.
+- Painel guarda nome, botão, item, origem (utm/referrer, cookie `cv_src` de primeira visita), aparelho, navegador, visitante (`cv_id`), retorno. Nos planos, e-mail, nascimento, CPF, gênero e a mensagem completa ficam em `cliques.dados`, **criptografados** (OpenSSL AES-256-GCM — a Hostinger não tem sodium; chave derivada de `caverna-dados/sal.php`). Aviso opcional por e-mail (`ajustes.avisoEmail`) nunca leva CPF.
 - Sem seção de atletas (pedido da Duda).
 
 ## Segurança
-CSP sem inline (nada de `style=""` nem `<script>` inline), todo dado com `e()`/`esc()`, POST do painel com `X-CSRF` + origem, login com limite de tentativas e Argon2id, fotos reprocessadas pelo GD.
+CSP sem inline (nada de `style=""` nem `<script>` inline), todo dado com `e()`/`esc()`, POST do painel com `X-CSRF` + origem, login com limite de tentativas, fotos reprocessadas pelo GD.
 
 ## Painel e dados
 - Login fixo, sem cadastro: `USUARIO`/`SENHA_HASH` em `lib.php` (pedido da Duda: simples). Link "Administrador" no menu.

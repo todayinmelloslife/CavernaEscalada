@@ -14,7 +14,7 @@ Não tem instalação nem banco para configurar. Basta colocar o conteúdo da pa
 Os dados (cliques, produtos, ajustes) ficam num arquivo SQLite criado sozinho em `../caverna-dados/` (fora do `public_html`; se não der para gravar lá, usa `site/dados/`, bloqueado pelo `.htaccess`). As fotos ficam em `caverna-dados/fotos/`.
 Painel: link **Administrador** no topo do site → `/admin/`. Login fixo: usuário `caverna` (a senha a Duda tem; no código fica só o hash em `lib.php`).
 
-Requisitos: PHP 8.1+ com `pdo_sqlite`, `gd` e `sodium`.
+Requisitos: PHP 8.1+ com `pdo_sqlite`, `gd` e `openssl`.
 
 ## Testar localmente
 ```
