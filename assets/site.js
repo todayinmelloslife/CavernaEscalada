@@ -72,7 +72,7 @@ form.addEventListener('submit',e=>{
   e.preventDefault(); erroEl.textContent='';
   const nome=f('nome').value.trim().replace(/\s+/g,' ');
   if(nome.length<2) return erro('Escreve seu nome pra gente saber com quem fala.','nome');
-  let msg;
+  let msg, dados={};
   if(atual.tipo==='plano'){
     const nasc=f('nasc').value, email=f('email').value.trim(), cpf=f('cpf').value, gen=f('genero').value;
     if(!nasc||nasc<'1920-01-01'||new Date(nasc)>new Date()) return erro('Coloca sua data de nascimento.','nasc');
@@ -82,6 +82,7 @@ form.addEventListener('submit',e=>{
     const com=atual.precoEq&&form.querySelector('[name=eq]:checked').value==='com';
     const det=atual.precoEq?(com?' com equipamento (R$ '+atual.precoEq+')':' sem equipamento (R$ '+atual.preco+')'):' (R$ '+atual.preco+')';
     msg='Oi, Caverna! Me chamo '+nome+', vim pelo site e quero fechar o plano '+atual.plano+det+'.\n\nMeus dados:\nNome: '+nome+'\nData de nascimento: '+dataBR(nasc)+'\nE-mail: '+email+'\nCPF: '+cpf+'\nGênero: '+gen;
+    dados={email,nascimento:dataBR(nasc),cpf,genero:gen};
     atual.item=atual.plano+(atual.precoEq?(com?' · com equipamento':' · sem equipamento'):'');
   } else if(atual.tipo==='produto'){
     msg='Oi, Caverna! Me chamo '+nome+', vim pelo site e tenho interesse no produto '+atual.item+'.';
@@ -89,7 +90,7 @@ form.addEventListener('submit',e=>{
     msg='Oi, Caverna! Me chamo '+nome+', vim pelo site e quero conhecer a Caverna.';
   }
   ss.set('cv_nome',nome);
-  post('clique',{tipo:atual.tipo,botao:atual.tipo==='plano'?'Planos · '+atual.plano:atual.tipo==='produto'?'Produtos · '+atual.item:atual.botao,item:atual.item,nome,origem:origemFinal(),visitante:ck('cv_ok')==='1'?ck('cv_id')||'':'',retorno});
+  post('clique',{tipo:atual.tipo,botao:atual.tipo==='plano'?'Planos · '+atual.plano:atual.tipo==='produto'?'Produtos · '+atual.item:atual.botao,item:atual.item,nome,mensagem:msg,...dados,origem:origemFinal(),visitante:ck('cv_ok')==='1'?ck('cv_id')||'':'',retorno});
   ['nasc','cpf','email'].forEach(n=>f(n).value='');
   const url='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
   fecha();

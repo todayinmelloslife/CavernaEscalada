@@ -128,3 +128,16 @@ dialog::backdrop{background:rgba(0,0,0,.75)}
 .tag.aguarda{border-color:var(--rosa)}
 #aba-conta{align-items:flex-start}
 #equipe{width:100%;max-width:760px}
+.dias{display:flex;align-items:flex-end;gap:3px;height:170px;padding-top:18px}
+.dia{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;position:relative}
+.dia i{display:block;width:100%;max-width:34px;background:var(--laranja);border-radius:6px 6px 2px 2px}
+.dia b{font-size:11px;font-weight:800}
+.dia span{font-size:10px;color:var(--cinza);white-space:nowrap;height:12px}
+tbody tr[data-clique]{cursor:pointer}
+tbody tr[data-clique]:focus-visible td{background:rgba(251,105,30,.12)}
+.d-clique{display:flex;flex-direction:column;gap:12px}
+.d-clique h3{margin:6px 0 0;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.d-clique dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:14px}
+.d-clique dt{color:var(--cinza);font-weight:700}
+.d-clique dd{margin:0;font-weight:600;word-break:break-word}
+.dc-msg{white-space:pre-wrap;background:#005c4b;color:#e9edef;border-radius:14px 2px 14px 14px;padding:12px 14px;font-size:14px;line-height:1.45}
