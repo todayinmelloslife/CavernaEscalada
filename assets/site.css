@@ -102,7 +102,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .faixa-txt{margin:0;font-size:clamp(22px,2.8vw,32px);display:flex;flex-direction:column;align-items:flex-start;gap:2px}
 .faixa-txt .faixa{text-transform:none}
 
-.planos{grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch}
+.planos{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
 .plano{position:relative;display:flex;flex-direction:column;gap:16px;padding:28px 16px 18px;border:2px solid var(--linha);border-radius:26px;transition:border-color .15s ease}
 .plano:hover{border-color:var(--laranja)}
 .plano.destaque{border-color:var(--laranja);background:linear-gradient(180deg,rgba(251,105,30,.14),rgba(251,105,30,0) 70%)}
@@ -193,7 +193,7 @@ legend{font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:upperc
 .cookies p{margin:0;font-size:14px;flex:1 1 300px}
 .cookies div{display:flex;gap:10px;flex-wrap:wrap}
 
-@media (max-width:1080px){.planos{grid-template-columns:repeat(3,minmax(0,1fr))}.passos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1080px){.planos{grid-template-columns:repeat(2,minmax(0,1fr))}.passos{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){
  .menu-bt{display:flex}
  #menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px 16px 18px;background:var(--preto);border-bottom:1px solid rgba(244,244,239,.12)}
