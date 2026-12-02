@@ -2,7 +2,7 @@
 declare(strict_types=1);
 require dirname(__DIR__).'/lib.php';
 if (!cfg_arq()) { header('Location: ../install.php'); exit; }
-cabecalhos("default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'");
+cabecalhos("default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'");
 header('Cache-Control: no-store'); header('X-Robots-Tag: noindex, nofollow');
 ?><!doctype html>
 <html lang="pt-BR">
@@ -12,7 +12,6 @@ header('Cache-Control: no-store'); header('X-Robots-Tag: noindex, nofollow');
 <meta name="robots" content="noindex,nofollow">
 <title>Painel · Caverna</title>
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@144,900,100&family=Montserrat:wght@500;600;700;800;900&display=swap">
 <link rel="stylesheet" href="../assets/admin.css?v=1">
 <script src="../assets/admin.js?v=1" defer></script>
 </head>

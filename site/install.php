@@ -3,7 +3,7 @@ declare(strict_types=1);
 if (PHP_VERSION_ID<80100) { header('Content-Type: text/plain; charset=utf-8'); exit('O site precisa de PHP 8.2 ou mais novo: hPanel → Avançado → Configuração do PHP → 8.2 → Salvar.'); }
 if (!extension_loaded('pdo_mysql')||!extension_loaded('gd')) { header('Content-Type: text/plain; charset=utf-8'); exit('Faltam extensões do PHP: hPanel → Avançado → Configuração do PHP → Extensões → marque pdo_mysql e gd → Salvar.'); }
 require __DIR__.'/lib.php';
-cabecalhos("default-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; form-action 'self'; frame-ancestors 'none'");
+cabecalhos("default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; form-action 'self'; frame-ancestors 'none'");
 $feito=(bool)cfg_arq(); $msg=''; $ok=false; $reconecta=false;
 if (!$feito&&$_SERVER['REQUEST_METHOD']==='POST') {
   $c=['host'=>trim($_POST['host']??'localhost'),'name'=>trim($_POST['db']??''),'user'=>trim($_POST['dbuser']??''),'pass'=>(string)($_POST['dbpass']??''),'sal'=>bin2hex(random_bytes(16))];
@@ -31,7 +31,7 @@ if (!$feito&&$_SERVER['REQUEST_METHOD']==='POST') {
   catch (Throwable $e) { $msg=$e->getMessage(); }
 }
 ?><!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Instalar o site da Caverna</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;900&display=swap"><link rel="stylesheet" href="assets/admin.css?v=1"></head>
+<link rel="stylesheet" href="assets/admin.css?v=1"></head>
 <body class="login-pg"><main class="login-caixa largo">
 <img class="logo" src="assets/logo.svg" alt="Caverna" width="72" height="72">
 <?php if ($ok): ?><h1>Pronto!</h1><p><?=$reconecta?'O site foi reconectado ao banco. Nada foi apagado.':'O banco foi criado e sua conta do painel também.'?></p><p>Por segurança, o instalador se desligou sozinho.</p><a class="bt" href="admin/">Abrir o painel</a>

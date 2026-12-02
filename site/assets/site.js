@@ -57,7 +57,12 @@ function abre(bt){
 }
 function fecha(){modal.hidden=true;document.body.style.overflow='';if(voltarFoco)voltarFoco.focus()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-wa]');if(b){e.preventDefault();abre(b)}else if(e.target.closest('[data-fechar]'))fecha()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)fecha()});
+document.addEventListener('keydown',e=>{
+  if(modal.hidden) return;
+  if(e.key==='Escape') return fecha();
+  if(e.key==='Tab'){const fs=[...form.querySelectorAll('button,input,select')].filter(x=>x.offsetParent);const a=fs[0],z=fs[fs.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
+});
 
 f('cpf').addEventListener('input',e=>{let d=e.target.value.replace(/\D/g,'').slice(0,11);e.target.value=d.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2')});
 function cpfOk(c){c=c.replace(/\D/g,'');if(c.length!==11||/^(\d)\1+$/.test(c))return false;for(const t of [9,10]){let s=0;for(let i=0;i<t;i++)s+=+c[i]*(t+1-i);if(((s*10)%11)%10!==+c[t])return false}return true}
