@@ -10,7 +10,7 @@ const PADRAO=[
  'endereco'=>'R. Tibagi, 674',
  'bairro'=>'Centro · Curitiba, PR',
  'mapa'=>'https://maps.google.com/?q=Rua+Tibagi+674+Curitiba',
- 'horarios'=>[['d'=>'Segunda','h'=>'9h30 às 17h'],['d'=>'Terça a quinta','h'=>'9h30 às 20h']],
+ 'horarios'=>[['d'=>'Segunda','h'=>'9h30 às 17h'],['d'=>'Terça a quinta','h'=>'9h30 às 20h'],['d'=>'Sexta','h'=>'9h30 às 17h'],['d'=>'Sábado','h'=>'10h às 12h'],['d'=>'Domingo','h'=>'Fechado']],
  'planos'=>[
   ['id'=>'diaria','nome'=>'Diária','desc'=>'Um dia de acesso pra conhecer a parede.','preco'=>'55','obs'=>'sem equipamento','precoEq'=>'68','destaque'=>false],
   ['id'=>'5diarias','nome'=>'5 Diárias','desc'=>'Pra quem escala de vez em quando.','preco'=>'265','obs'=>'sem equipamento','precoEq'=>'320','destaque'=>false],
@@ -18,6 +18,19 @@ const PADRAO=[
   ['id'=>'trimestral','nome'=>'Trimestral','desc'=>'Três meses pra evoluir de verdade.','preco'=>'736','obs'=>'sem equipamento','precoEq'=>'812','destaque'=>false],
   ['id'=>'minicurso','nome'=>'Mini Curso','desc'=>'O básico com orientação da equipe.','preco'=>'120','obs'=>'sem equipamento','precoEq'=>'','destaque'=>false]],
  'capa'=>'',
+];
+
+const SITE='https://cavernaescalada.com.br';
+const FAQ=[
+ ['Nunca escalei. Posso ir?','Pode, e é pra você! A maioria das pessoas chega na Caverna sem nunca ter escalado. A equipe explica o básico, empresta o equipamento e indica os boulders mais fáceis pra começar.'],
+ ['O que é boulder?','É a escalada em paredes mais baixas, sem corda e sem cadeirinha. Embaixo tem colchões grossos que amortecem as quedas. Cada caminho na parede tem um nível de dificuldade, do bem fácil ao de atleta.'],
+ ['Preciso ter equipamento?','Não. Na hora de escolher o plano, é só pedir a opção com equipamento que a gente empresta.'],
+ ['Que roupa eu uso?','Roupa confortável que deixe você se mexer, tipo roupa de academia. Traga também uma garrafinha de água.'],
+ ['Preciso estar em forma?','Não. Os boulders têm níveis diferentes e você escala no seu ritmo. A força e a técnica vêm com o tempo, e é aí que fica viciante.'],
+ ['É seguro?','Sim. No boulder você escala baixo, com colchões grossos no chão, e a equipe orienta como subir, descer e cair do jeito certo. Segurança é um dos nossos valores.'],
+ ['Crianças podem escalar?','Fala com a gente pelo WhatsApp que a gente explica a idade mínima e os melhores horários para os pequenos.'],
+ ['Quanto custa e como pago?','A diária custa a partir de R$ 55 e tem pacotes, plano mensal, trimestral e mini curso. Veja todos os valores na seção Planos e feche pelo WhatsApp.'],
+ ['Onde fica a Caverna?','Na R. Tibagi, 674, no Centro de Curitiba (PR).'],
 ];
 
 function cfg_arq(): ?string { foreach ([dirname(__DIR__).'/caverna-config.php',__DIR__.'/config.php'] as $f) if (@is_file($f)) return $f; return null; }
@@ -45,7 +58,7 @@ function cabecalhos(string $csp): void {
   header('Content-Security-Policy: '.$csp);
   if (https()) header('Strict-Transport-Security: max-age=31536000; includeSubDomains');
 }
-const CSP="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'";
+const CSP="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'";
 
 function ajuste(string $k) { try { $r=q('SELECT v FROM ajustes WHERE k=?',[$k])->fetch(); } catch (Throwable $e) { $r=null; } return $r?json_decode($r['v'],true):(PADRAO[$k]??null); }
 function grava_ajuste(string $k,$v): void { $j=json_encode($v,JSON_UNESCAPED_UNICODE); if (q('UPDATE ajustes SET v=? WHERE k=?',[$j,$k])->rowCount()===0&&!q('SELECT 1 FROM ajustes WHERE k=?',[$k])->fetch()) q('INSERT INTO ajustes (k,v) VALUES (?,?)',[$k,$j]); }
@@ -101,4 +114,32 @@ function senha_ok(string $p): ?string {
 }
 function produtos(bool $todos=false): array {
   try { return q('SELECT id,nome,preco,descricao,foto,ativo,ordem FROM produtos'.($todos?'':' WHERE ativo=1').' ORDER BY ordem,nome')->fetchAll(); } catch (Throwable $e) { return []; }
+}
+
+function horas_schema(array $hs): array {
+  $dias=['segunda'=>'Monday','terça'=>'Tuesday','terca'=>'Tuesday','quarta'=>'Wednesday','quinta'=>'Thursday','sexta'=>'Friday','sábado'=>'Saturday','sabado'=>'Saturday','domingo'=>'Sunday'];
+  $ordem=array_values(array_unique($dias)); $o=[];
+  foreach ($hs as $h) {
+    if (!preg_match_all('/(\d{1,2})h(\d{2})?/u',$h['h'],$m,PREG_SET_ORDER)||count($m)<2) continue;
+    $t=fn($x)=>sprintf('%02d:%02d',(int)$x[1],(int)($x[2]??0));
+    $ds=[]; $txt=mb_strtolower($h['d']);
+    if (preg_match('/^(\S+)\s+(?:a|à)\s+(\S+)$/u',$txt,$r)&&isset($dias[$r[1]],$dias[$r[2]])) { $i=array_search($dias[$r[1]],$ordem); $j=array_search($dias[$r[2]],$ordem); $ds=array_slice($ordem,$i,$j-$i+1); }
+    else foreach (preg_split('/\s*,\s*|\s+e\s+/u',$txt) as $d) if (isset($dias[$d])) $ds[]=$dias[$d];
+    if ($ds) $o[]=['@type'=>'OpeningHoursSpecification','dayOfWeek'=>$ds,'opens'=>$t($m[0]),'closes'=>$t($m[1])];
+  }
+  return $o;
+}
+function schema(): string {
+  $wa=ajuste('whatsapp'); $tel='+'.preg_replace('/^(\d{2})(\d{2})(\d+)$/','$1-$2-$3',$wa);
+  $g=['@context'=>'https://schema.org','@graph'=>[
+    ['@type'=>['ExerciseGym','SportsActivityLocation'],'@id'=>SITE.'/#caverna','name'=>'Caverna Ginásio de Escalada','alternateName'=>'Caverna Escalada',
+     'description'=>'Ginásio de escalada e boulder no Centro de Curitiba desde 2002. Aulas e equipamento para iniciantes, spray wall, planos diária, mensal e trimestral.',
+     'url'=>SITE.'/','logo'=>SITE.'/assets/logo.png','image'=>SITE.'/assets/og.jpg','telephone'=>$tel,'priceRange'=>'R$ 55 – R$ 812','foundingDate'=>'2002',
+     'address'=>['@type'=>'PostalAddress','streetAddress'=>ajuste('endereco'),'addressLocality'=>'Curitiba','addressRegion'=>'PR','postalCode'=>'80060-110','addressCountry'=>'BR'],
+     'areaServed'=>'Curitiba','sameAs'=>array_values(array_filter([ajuste('instagram')])),
+     'openingHoursSpecification'=>horas_schema(ajuste('horarios')),
+     'keywords'=>'ginásio de escalada Curitiba, boulder Curitiba, escalada indoor, escalada para iniciantes, passeio diferente Curitiba'],
+    ['@type'=>'FAQPage','mainEntity'=>array_map(fn($f)=>['@type'=>'Question','name'=>$f[0],'acceptedAnswer'=>['@type'=>'Answer','text'=>$f[1]]],FAQ)],
+  ]];
+  return json_encode($g,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_HEX_TAG|JSON_HEX_AMP);
 }

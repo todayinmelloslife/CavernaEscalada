@@ -12,18 +12,30 @@ $seta='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Caverna Ginásio de Escalada · Curitiba</title>
-<meta name="description" content="Mais de 20 anos impulsionando a escalada. Ginásio de boulder no centro de Curitiba, com spray wall gigante, comunidade e planos pra quem nunca escalou.">
+<title>Caverna Ginásio de Escalada | Boulder no Centro de Curitiba</title>
+<meta name="description" content="Ginásio de escalada e boulder no Centro de Curitiba há mais de 20 anos. Nunca escalou? A gente empresta o equipamento e ensina o básico. Diária a partir de R$ 55.">
+<link rel="canonical" href="<?=SITE?>/">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#0a090b">
-<meta property="og:title" content="Caverna Ginásio de Escalada">
-<meta property="og:description" content="Mais de 20 anos impulsionando a escalada em Curitiba.">
-<meta property="og:image" content="assets/logo.svg">
+<meta name="geo.region" content="BR-PR"><meta name="geo.placename" content="Curitiba">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Caverna Ginásio de Escalada">
+<meta property="og:url" content="<?=SITE?>/">
+<meta property="og:title" content="Caverna Ginásio de Escalada | Boulder em Curitiba">
+<meta property="og:description" content="Mais de 20 anos impulsionando a escalada. Venha experimentar, mesmo sem nunca ter escalado.">
+<meta property="og:image" content="<?=SITE?>/assets/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Caverna Ginásio de Escalada, Curitiba">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@144,900,100&family=Montserrat:wght@500;600;700;800;900&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=1">
-<script src="assets/site.js?v=1" defer></script>
+<link rel="icon" href="assets/logo.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/logo.png">
+<script type="application/ld+json"><?=schema()?></script>
+<link rel="preload" href="assets/fontes/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fontes/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=2">
+<script src="assets/site.js?v=2" defer></script>
 </head>
 <body data-whats="<?=e($wa)?>">
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -33,7 +45,7 @@ $seta='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="
   <a href="#home" class="marca"><img class="logo" src="assets/logo.svg" alt="Caverna Ginásio de Escalada" width="52" height="52"><span class="marca-t">Caverna</span></a>
   <button class="menu-bt" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span><span></span></button>
   <nav id="menu" aria-label="Principal">
-   <a href="#home">Início</a><a href="#porque">A Caverna</a><a href="#nossahistoria">História</a><a href="#planos">Planos</a><?php if ($prods): ?><a href="#produtos">Produtos</a><?php endif ?><a href="#local">Contato</a>
+   <a href="#primeira-vez">Primeira vez</a><a href="#porque">A Caverna</a><a href="#planos">Planos</a><?php if ($prods): ?><a href="#produtos">Loja</a><?php endif ?><a href="#duvidas">Dúvidas</a><a href="#local">Contato</a>
    <button class="pill-bt laranja" data-wa="geral" data-botao="Topo · Fale com a gente">Fale com a gente</button>
   </nav>
  </div>
@@ -44,23 +56,50 @@ $seta='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="
  <?php if ($capa): ?><img class="hero-foto" src="api.php?a=foto&amp;id=<?=e($capa)?>" alt=""><?php else: ?><div class="hero-foto hero-falsa" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><?php endif ?>
  <div class="hero-sombra" aria-hidden="true"></div>
  <div class="wrap hero-in">
-  <p class="olho">Ginásio de escalada · Curitiba</p>
-  <div class="h1-caixa">
-   <h1><span class="h-num">Mais de 20 anos</span>
+  <div class="hero-txt">
+   <h1 class="h1-visual"><span class="h-num">Mais de 20 anos</span>
     <span class="faixa vermelho">impulsionando</span>
     <span class="faixa laranja">a escalada</span></h1>
-   <img class="selo" src="assets/logo.svg" alt="" width="110" height="110">
+   <p class="lead">100% nacional, feita por quem vive o esporte. O lugar pra evoluir, treinar e fazer parte da comunidade que mais cresce.</p>
+   <p class="lead forte">Nunca escalou? Ótimo, a maioria começa assim. A gente empresta o equipamento e te ensina o básico.</p>
+   <div class="bts">
+    <button class="pill-bt laranja grande" data-wa="geral" data-botao="Início · Quero experimentar">Quero experimentar</button>
+    <a class="pill-bt contorno grande" href="#primeira-vez">Como funciona a 1ª vez</a>
+   </div>
   </div>
-  <p class="lead">100% nacional, feita por quem vive o esporte. O lugar pra evoluir, treinar e fazer parte da comunidade que mais cresce.</p>
-  <ul class="pilulas hero-pil" aria-label="A Caverna em números">
-   <li><span class="bola vermelho" aria-hidden="true">⛰️</span><b>+20</b> anos de história</li>
-   <li><span class="bola amarelo" aria-hidden="true">🧗</span><b>+90</b> alunos mensalistas</li>
-   <li><span class="bola laranja" aria-hidden="true">🪨</span><b>+100</b> boulders indoor</li>
-   <li><span class="bola verde" aria-hidden="true">🏆</span><b>+7</b> atletas apoiados</li>
-  </ul>
-  <div class="bts">
-   <button class="pill-bt laranja grande" data-wa="geral" data-botao="Início · Quero experimentar">Quero experimentar</button>
-   <a class="pill-bt contorno grande" href="<?=e($ig)?>" target="_blank" rel="noopener">Conheça a Caverna</a>
+  <div class="hero-lado">
+   <img class="selo" src="assets/logo.svg" alt="Selo da Caverna Ginásio de Escalada" width="150" height="150">
+   <ul class="pilulas hero-pil" aria-label="A Caverna em números">
+    <li><span class="bola vermelho" aria-hidden="true">⛰️</span><b>+20</b> anos de história</li>
+    <li><span class="bola amarelo" aria-hidden="true">🧗</span><b>+90</b> alunos mensalistas</li>
+    <li><span class="bola laranja" aria-hidden="true">🪨</span><b>+100</b> boulders indoor</li>
+    <li><span class="bola verde" aria-hidden="true">🏆</span><b>+7</b> atletas apoiados</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section id="primeira-vez" class="secao">
+ <div class="wrap">
+  <div class="cab centro">
+   <h2 class="titulo"><span class="faixa vermelho">Primeira vez</span> <span class="faixa laranja">na escalada?</span></h2>
+   <p class="sub">Você não precisa saber nada, nem ter equipamento, nem estar em forma. É assim que funciona:</p>
+  </div>
+  <ol class="passos">
+   <li><span class="num vermelho" aria-hidden="true">1</span><h3>Chama a gente</h3><p>Manda um oi no WhatsApp e combina o melhor dia e horário pra você vir.</p></li>
+   <li><span class="num amarelo" aria-hidden="true">2</span><h3>Vem confortável</h3><p>Use roupa que deixe você se mexer, tipo roupa de academia, e traga uma garrafinha de água.</p></li>
+   <li><span class="num laranja" aria-hidden="true">3</span><h3>A gente te ensina</h3><p>A equipe explica o básico, empresta o equipamento e mostra os boulders mais fáceis pra começar.</p></li>
+   <li><span class="num verde" aria-hidden="true">4</span><h3>Escala no seu ritmo</h3><p>Cada boulder tem um nível, do bem fácil ao de atleta. Você sobe até onde se sentir bem.</p></li>
+  </ol>
+  <div class="boulder">
+   <div>
+    <h3 class="titulo menor"><span class="faixa vermelho">O que é</span> <span class="faixa laranja">boulder?</span></h3>
+   </div>
+   <div class="texto">
+    <p>Boulder é a escalada em paredes mais baixas, <strong>sem corda e sem cadeirinha</strong>. Embaixo tem colchões grossos que amortecem a queda, então dá pra cair, rir e tentar de novo. Cada caminho na parede, chamado de “boulder” ou “via”, é marcado com agarras de uma cor e tem um nível de dificuldade.</p>
+    <p>É um esporte que trabalha força, equilíbrio e cabeça ao mesmo tempo, e é ótimo pra fazer em grupo: um ajuda o outro a descobrir o caminho.</p>
+    <button class="pill-bt laranja" data-wa="geral" data-botao="Primeira vez · Quero experimentar">Quero experimentar</button>
+   </div>
   </div>
  </div>
 </section>
@@ -137,6 +176,26 @@ $seta='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="
  </div>
 </section>
 
+<section id="passeio" class="secao">
+ <div class="wrap">
+  <div class="passeio">
+   <div>
+    <p class="olho">Programa diferente em Curitiba</p>
+    <h2 class="titulo"><span class="faixa vermelho">Bora sair</span> <span class="faixa laranja">da rotina?</span></h2>
+   </div>
+   <div class="texto">
+    <p>Procurando um passeio diferente em Curitiba? Escalar é um rolê pra fazer com os amigos, em casal ou em família, no Centro da cidade e sem precisar de experiência nenhuma. Você sai de lá cansado, rindo e querendo voltar.</p>
+    <ul class="pilulas compacta">
+     <li><span class="bola roxo" aria-hidden="true">👯</span>Com amigos ou em casal</li>
+     <li><span class="bola rosa" aria-hidden="true">📍</span>No Centro de Curitiba</li>
+     <li><span class="bola verde" aria-hidden="true">🙌</span>Sem experiência</li>
+    </ul>
+    <button class="pill-bt laranja" data-wa="geral" data-botao="Passeio · Quero ir com a galera">Quero ir com a galera</button>
+   </div>
+  </div>
+ </div>
+</section>
+
 <?php if ($prods): ?>
 <section id="produtos" class="secao">
  <div class="wrap">
@@ -161,6 +220,20 @@ $seta='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="
 </section>
 <?php endif ?>
 
+<section id="duvidas" class="secao">
+ <div class="wrap faq-wrap">
+  <div class="cab">
+   <h2 class="titulo"><span class="faixa vermelho">Dúvidas</span> <span class="faixa laranja">frequentes</span></h2>
+   <p class="sub">Ficou alguma pergunta? Chama no WhatsApp que a gente responde.</p>
+  </div>
+  <div class="faq">
+   <?php foreach (FAQ as [$q,$r]): ?>
+   <details><summary><?=e($q)?></summary><p><?=e($r)?></p></details>
+   <?php endforeach ?>
+  </div>
+ </div>
+</section>
+
 <section id="local" class="secao">
  <div class="wrap">
   <div class="local">
@@ -183,7 +256,7 @@ $seta='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="
  <div class="wrap rodape-in">
   <span class="marca"><img class="logo" src="assets/logo.svg" alt="" width="40" height="40"><span class="marca-t">Caverna</span></span>
   <nav aria-label="Rodapé">
-   <a href="#nossahistoria">História</a><a href="#planos">Planos</a><?php if ($prods): ?><a href="#produtos">Produtos</a><?php endif ?><a href="<?=e($ig)?>" target="_blank" rel="noopener">Instagram</a>
+   <a href="#primeira-vez">Primeira vez</a><a href="#nossahistoria">História</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a><a href="<?=e($ig)?>" target="_blank" rel="noopener">Instagram</a>
    <button class="link-bt" data-wa="geral" data-botao="Rodapé · Telefone"><?=e($fone)?></button>
   </nav>
   <span class="npw">Powered by NPW</span>
