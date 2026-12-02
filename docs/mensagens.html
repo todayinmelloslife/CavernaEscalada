@@ -65,6 +65,24 @@ td.m{color:#e9edef}
 h3{margin:0 0 2mm;font-size:11pt;font-weight:900;text-transform:uppercase}
 .lista{margin:0;padding-left:5mm;font-size:9.5pt}
 .lista li{margin-bottom:1.5mm}
+
+.chats{display:grid;grid-template-columns:1fr 1fr;gap:4mm;align-items:start}
+.chat{background:#0b141a;border:.5mm solid #1f2c33;border-radius:5mm;overflow:hidden}
+.chat-top{display:flex;align-items:center;gap:2.5mm;padding:2.5mm 3.5mm;background:#202c33;font-size:7.5pt;color:#aebac1}
+.chat-top b{color:#e9edef;font-size:9pt}
+.av{width:8mm;height:8mm;border-radius:50%;background:var(--roxo);display:grid;place-items:center;font-weight:900;color:#fff;font-size:9pt;flex:none}
+.chat-corpo{display:flex;flex-direction:column;gap:2mm;padding:3mm;background:radial-gradient(circle at 20% 10%,rgba(255,255,255,.025) 0 1mm,transparent 1.2mm) 0 0/6mm 6mm,#0b141a}
+.b-in,.b-out{max-width:94%;border-radius:2.5mm;padding:2mm 2.8mm 1.5mm;font-size:7.6pt;line-height:1.4;white-space:pre-line;color:#e9edef}
+.b-in{align-self:flex-start;background:#202c33;border-top-left-radius:0}
+.b-out{align-self:flex-end;background:#005c4b;border-top-right-radius:0}
+.b-in .h,.b-out .h{display:block;text-align:right;font-size:6pt;color:#8fa4ad;margin-top:.6mm}
+.b-out .h{color:#8fc3b8}
+.atalho{display:inline-block;margin-bottom:1.2mm;background:var(--laranja2);color:#fff;font-weight:900;font-size:6.5pt;letter-spacing:.04em;border-radius:5mm;padding:.4mm 2mm}
+.chats.quatro .b-in,.chats.quatro .b-out{font-size:6.6pt;line-height:1.35;padding:1.6mm 2.4mm 1.2mm}
+.chats.quatro .chat-corpo{padding:2.2mm;gap:1.5mm}
+.chats.quatro .chat-top{padding:1.8mm 3mm}
+.chats.quatro{gap:3mm}
+.atalho{display:table}
 </style></head><body>
 
 <!-- 1. CAPA -->
@@ -72,12 +90,13 @@ h3{margin:0 0 2mm;font-size:11pt;font-weight:900;text-transform:uppercase}
  <img class="logo" src="logo.svg" alt="">
  <p class="olho">Site cavernaescalada.com.br</p>
  <h1><span class="grande">Mensagens</span><span class="faixa v">do site</span><span class="faixa l">da Caverna</span></h1>
- <p class="sub">Tudo o que o site escreve no WhatsApp quando alguém aperta um botão, e todos os avisos que a pessoa pode ver no caminho.</p>
+ <p class="sub">Tudo o que o site escreve no WhatsApp quando alguém aperta um botão, os avisos que a pessoa pode ver no caminho e as respostas prontas para a equipe.</p>
  <ul class="pills">
   <li><span class="bola b-v">💬</span><b>3</b> tipos de mensagem</li>
   <li><span class="bola b-a">👆</span><b>16</b> botões de WhatsApp + 1 por produto</li>
   <li><span class="bola b-l">🧗</span><b>5</b> planos com mensagem própria</li>
   <li><span class="bola b-g">✍️</span><b>1</b> pergunta em todos: o nome</li>
+  <li><span class="bola b-r">⚡</span><b>9</b> respostas prontas com atalho</li>
  </ul>
  <div class="rod"><span>Caverna Ginásio de Escalada · Curitiba</span><b>Powered by NPW</b></div>
 </section>
@@ -89,7 +108,7 @@ h3{margin:0 0 2mm;font-size:11pt;font-weight:900;text-transform:uppercase}
  <p>Nenhum botão manda mensagem pronta sem a pessoa se apresentar. Todo botão de WhatsApp do site abre primeiro uma janelinha pedindo o <b>nome</b>. O nome entra na mensagem e também aparece no painel do administrador.</p>
  <div class="passos">
   <div class="passo"><span class="n" style="background:var(--vermelho);color:#fff">1</span><b>Aperta o botão</b>Em qualquer lugar do site.</div>
-  <div class="passo"><span class="n" style="background:var(--amarelo)">2</span><b>Coloca o nome</b>Nos planos, também nascimento, CPF, gênero e equipamento.</div>
+  <div class="passo"><span class="n" style="background:var(--amarelo)">2</span><b>Coloca o nome</b>Nos planos, também nascimento, e-mail, CPF, gênero e equipamento.</div>
   <div class="passo"><span class="n" style="background:var(--laranja)">3</span><b>Abre o WhatsApp</b>Com a mensagem já escrita, é só enviar.</div>
   <div class="passo"><span class="n" style="background:var(--verde)">4</span><b>Fica no painel</b>Nome, botão, plano, de onde veio e aparelho.</div>
  </div>
@@ -98,14 +117,14 @@ h3{margin:0 0 2mm;font-size:11pt;font-weight:900;text-transform:uppercase}
   <table>
    <tr><th>Tipo</th><th>Quando aparece</th><th>O que pede</th></tr>
    <tr><td><span class="tag">Geral</span></td><td>Botões “Quero experimentar”, “Fale com a gente”, setinhas dos cards, “Como chegar?” e outros</td><td>Nome</td></tr>
-   <tr><td><span class="tag">Plano</span></td><td>Botões “Quero…” de cada plano</td><td>Nome, data de nascimento, CPF, gênero, com/sem equipamento</td></tr>
+   <tr><td><span class="tag">Plano</span></td><td>Botões “Quero…” de cada plano</td><td>Nome, data de nascimento, e-mail, CPF, gênero, com/sem equipamento</td></tr>
    <tr><td><span class="tag">Produto</span></td><td>Botão “Quero esse” na Loja da Caverna</td><td>Nome</td></tr>
   </table>
  </div>
  <div class="caixa">
   <h3>O que fica guardado e o que não fica</h3>
   <p class="nota" style="color:var(--branco)">No painel ficam: <b>nome, botão apertado, plano ou produto, de onde a pessoa veio</b> (Instagram, Google, direto…), <b>celular ou computador</b> e se ela <b>já tinha visitado</b> antes.</p>
-  <p class="nota" style="margin-top:2mm"><b class="alerta">CPF e data de nascimento não ficam guardados no site.</b> Eles vão só dentro da mensagem do WhatsApp, por segurança e por causa da LGPD.</p>
+  <p class="nota" style="margin-top:2mm"><b class="alerta">CPF, e-mail e data de nascimento não ficam guardados no site.</b> Eles vão só dentro da mensagem do WhatsApp, por segurança e por causa da LGPD.</p>
  </div>
  <div class="rod"><span>Mensagens do site · Como funciona</span><span>2</span></div>
 </section>
@@ -148,6 +167,7 @@ h3{margin:0 0 2mm;font-size:11pt;font-weight:900;text-transform:uppercase}
    <h3>O formulário</h3>
    <div class="campo">Seu nome <span>obrigatório</span></div>
    <div class="campo">Data de nascimento <span>obrigatório</span></div>
+   <div class="campo">E-mail <span>obrigatório</span></div>
    <div class="campo">CPF <span>conferido pelo site</span></div>
    <div class="campo">Gênero <span>Feminino · Masculino · Não-binário · Prefiro não dizer</span></div>
    <div class="campo">Equipamento <span>Tenho o meu · Quero emprestado</span></div>
@@ -160,6 +180,7 @@ h3{margin:0 0 2mm;font-size:11pt;font-weight:900;text-transform:uppercase}
 Meus dados:
 Nome: <span class="var">[nome]</span>
 Data de nascimento: <span class="var">[dd/mm/aaaa]</span>
+E-mail: <span class="var">[e-mail]</span>
 CPF: <span class="var">[000.000.000-00]</span>
 Gênero: <span class="var">[gênero]</span><span class="h">14:32 ✓✓</span></div>
   </div>
@@ -191,6 +212,7 @@ Gênero: <span class="var">[gênero]</span><span class="h">14:32 ✓✓</span></
 Meus dados:
 Nome: Ana Souza
 Data de nascimento: 20/04/1995
+E-mail: ana.souza@email.com
 CPF: 529.982.247-25
 Gênero: Feminino<span class="h">14:32 ✓✓</span></div>
   </div>
@@ -220,6 +242,7 @@ Gênero: Feminino<span class="h">14:32 ✓✓</span></div>
    <tr><th>Quando</th><th>O que a pessoa lê</th></tr>
    <tr><td>Não colocou o nome</td><td class="alerta">Escreve seu nome pra gente saber com quem fala.</td></tr>
    <tr><td>Não colocou a data de nascimento (planos)</td><td class="alerta">Coloca sua data de nascimento.</td></tr>
+   <tr><td>E-mail incompleto (planos)</td><td class="alerta">Coloca um e-mail válido, tipo voce@email.com.</td></tr>
    <tr><td>CPF com número errado (planos)</td><td class="alerta">Esse CPF não parece certo. Confere os números?</td></tr>
    <tr><td>Não escolheu o gênero (planos)</td><td class="alerta">Escolhe uma opção de gênero.</td></tr>
   </table>
@@ -232,7 +255,7 @@ Gênero: Feminino<span class="h">14:32 ✓✓</span></div>
    <tr><td>Título (planos)</td><td><span class="faixa v" style="font-size:9pt">Fechar meu</span> <span class="faixa l" style="font-size:9pt">plano</span></td></tr>
    <tr><td>Etiqueta (planos)</td><td><span class="tag">Plano Mensal · R$ 255</span></td></tr>
    <tr><td>Etiqueta (produtos)</td><td><span class="tag">Produto: Camiseta Caverna</span></td></tr>
-   <tr><td>Aviso de privacidade (planos)</td><td>Seus dados vão direto para o WhatsApp da Caverna. O site não guarda seu CPF nem sua data de nascimento.</td></tr>
+   <tr><td>Aviso de privacidade (planos)</td><td>Seus dados vão direto para o WhatsApp da Caverna. O site não guarda seu CPF, e-mail nem data de nascimento.</td></tr>
    <tr><td>Botão final</td><td><span class="tag" style="border-color:var(--verde)">Abrir o WhatsApp</span></td></tr>
   </table>
  </div>
@@ -245,4 +268,171 @@ Gênero: Feminino<span class="h">14:32 ✓✓</span></div>
  <div class="rod"><span>Mensagens do site · Avisos</span><span>6</span></div>
 </section>
 
-</body></html>
+<section class="pg"><p class="olho">Para a equipe da Caverna</p><h2 class="tit"><span class="faixa v">Respostas</span><span class="faixa l">prontas</span></h2>
+<p>Nas próximas páginas está <b>cada mensagem que pode chegar pelo site</b>, do jeito que aparece no WhatsApp da Caverna, com uma <b>sugestão de resposta</b> logo abaixo. Cada resposta tem um <b>atalho</b>: salve uma vez e depois é só digitar <b>/</b> e o nome do atalho na conversa.</p>
+<div class="caixa"><h3>Como salvar os atalhos no WhatsApp Business</h3>
+<ol class="lista"><li>Abra o <b>WhatsApp Business</b> → <b>Configurações</b> (ou ⋮) → <b>Ferramentas comerciais</b> → <b>Respostas rápidas</b>.</li>
+<li>Toque em <b>+</b>, cole a mensagem e escreva o atalho (ex.: <b>iniciante</b>).</li>
+<li>Na conversa, digite <b>/iniciante</b> e toque na sugestão: a mensagem aparece pronta.</li>
+<li>Troque o que estiver entre <span class="var">[colchetes]</span> antes de enviar: nome da pessoa, forma de pagamento, datas.</li></ol></div>
+<div class="caixa"><h3>Lista de atalhos</h3><table><tr><th>Atalho</th><th>Quando usar</th></tr><tr><td><span class="tag">/boasvindas</span></td><td>Primeira resposta para quem apertou um botão geral</td></tr><tr><td><span class="tag">/iniciante</span></td><td>Pessoa respondeu que nunca escalou</td></tr><tr><td><span class="tag">/escalador</span></td><td>Pessoa respondeu que já escala</td></tr><tr><td><span class="tag">/diaria</span></td><td>Pedido do plano Diária</td></tr><tr><td><span class="tag">/5diarias</span></td><td>Pedido do pacote 5 Diárias</td></tr><tr><td><span class="tag">/mensal</span></td><td>Pedido do plano Mensal</td></tr><tr><td><span class="tag">/trimestral</span></td><td>Pedido do plano Trimestral</td></tr><tr><td><span class="tag">/minicurso</span></td><td>Pedido do Mini Curso</td></tr><tr><td><span class="tag">/produto</span></td><td>Interesse em produto da loja</td></tr></table></div>
+<p class="nota">Dica: se a pessoa já mandou o nome na mensagem, troque <span class="var">[nome]</span> pelo nome dela. O WhatsApp Business não preenche sozinho.</p><div class="rod"><span>Mensagens do site · Respostas prontas</span><span>7</span></div></section><section class="pg"><p class="olho">Mensagem que chega · tipo 1</p><h2 class="tit"><span class="faixa v">Botões</span><span class="faixa l">gerais</span></h2><p>Todos os botões gerais mandam a mesma mensagem. A primeira resposta pergunta se a pessoa já escalou. Dependendo da resposta, use <b>/iniciante</b> ou <b>/escalador</b>.</p><div class="chats"><div class="chat"><div class="chat-top"><span class="av">P</span><div><b>Pedro</b><br><span>Botão geral · quem nunca escalou</span></div></div><div class="chat-corpo"><div class="b-in">Oi, Caverna! Me chamo Pedro, vim pelo site e quero conhecer a Caverna.<span class="h">09:41</span></div><div class="b-out"><span class="atalho">atalho /boasvindas</span>Oi, Pedro! Que bom te ver por aqui! 🧗 Bem-vindo(a) à Caverna.
+
+Pra eu te ajudar melhor: você já escalou alguma vez ou seria a sua primeira vez?<span class="h">09:43 ✓✓</span></div><div class="b-in">Nunca escalei 😅<span class="h">09:44</span></div><div class="b-out"><span class="atalho">atalho /iniciante</span>Perfeito, a maioria das pessoas começa assim! 🙌
+
+Aqui é boulder: paredes mais baixas, sem corda, com colchão grosso embaixo. A equipe te explica o básico e empresta o equipamento.
+
+👉 Pra primeira vez, a Diária com equipamento sai R$ 68. Se quiser mais orientação, tem o Mini Curso (R$ 120).
+👕 Vem com roupa confortável e traz uma garrafinha de água.
+
+Qual dia fica melhor pra você?
+Seg e sex 9h30–17h
+Ter a qui 9h30–20h
+Sáb 10h–12h<span class="h">09:45 ✓✓</span></div></div></div><div class="chat"><div class="chat-top"><span class="av">J</span><div><b>Júlia</b><br><span>Botão geral · quem já escala</span></div></div><div class="chat-corpo"><div class="b-in">Oi, Caverna! Me chamo Júlia, vim pelo site e quero conhecer a Caverna.<span class="h">18:02</span></div><div class="b-out"><span class="atalho">atalho /boasvindas</span>Oi, Júlia! Que bom te ver por aqui! 🧗 Bem-vindo(a) à Caverna.
+
+Pra eu te ajudar melhor: você já escalou alguma vez ou seria a sua primeira vez?<span class="h">18:03 ✓✓</span></div><div class="b-in">Já escalo faz uns 2 anos!<span class="h">18:05</span></div><div class="b-out"><span class="atalho">atalho /escalador</span>Que demais! Então você vai curtir a Caverna. 🔥
+
+São +100 boulders e uma das maiores spray walls do país pra treinar força e técnica.
+
+Valores (sem equipamento):
+Diária R$ 55 · 5 Diárias R$ 265
+Mensal R$ 255 · Trimestral R$ 736
+
+Bora marcar uma visita? Horários:
+Seg e sex 9h30–17h
+Ter a qui 9h30–20h
+Sáb 10h–12h<span class="h">18:06 ✓✓</span></div></div></div></div><div class="rod"><span>Mensagens do site · Respostas · botões gerais</span><span>8</span></div></section><section class="pg"><p class="olho">Mensagem que chega · tipo 2 · planos</p><h2 class="tit"><span class="faixa v">Diária e</span><span class="faixa l">5 Diárias</span></h2><div class="chats quatro"><div class="chat"><div class="chat-top"><span class="av">A</span><div><b>Ana Souza</b><br><span>Plano Diária · sem equipamento</span></div></div><div class="chat-corpo"><div class="b-in">Oi, Caverna! Me chamo Ana Souza, vim pelo site e quero fechar o plano Diária sem equipamento (R$ 55).
+
+Meus dados:
+Nome: Ana Souza
+Data de nascimento: 20/04/1995
+E-mail: ana.souza@email.com
+CPF: 123.456.789-09
+Gênero: Feminino<span class="h">10:11</span></div><div class="b-out"><span class="atalho">atalho /diaria</span>Oi, Ana! Recebi seus dados, valeu! 🙌
+
+Sua Diária fica em R$ 55.
+Como você vai usar o seu equipamento, é só trazer tudo no dia. 🧗
+
+Qual dia e horário você quer vir?
+Seg e sex 9h30–17h
+Ter a qui 9h30–20h
+Sáb 10h–12h
+
+O pagamento é <span class="var">[forma de pagamento]</span>.<span class="h">10:21 ✓✓</span></div></div></div><div class="chat"><div class="chat-top"><span class="av">L</span><div><b>Lucas Lima</b><br><span>Plano Diária · com equipamento</span></div></div><div class="chat-corpo"><div class="b-in">Oi, Caverna! Me chamo Lucas Lima, vim pelo site e quero fechar o plano Diária com equipamento (R$ 68).
+
+Meus dados:
+Nome: Lucas Lima
+Data de nascimento: 03/11/1990
+E-mail: lucas.lima@email.com
+CPF: 123.456.789-09
+Gênero: Masculino<span class="h">10:12</span></div><div class="b-out"><span class="atalho">atalho /diaria</span>Oi, Lucas! Recebi seus dados, valeu! 🙌
+
+Sua Diária fica em R$ 68 com equipamento.
+Seu equipamento fica separado pra você, é só chegar. 🧗
+
+Qual dia e horário você quer vir?
+Seg e sex 9h30–17h
+Ter a qui 9h30–20h
+Sáb 10h–12h
+
+O pagamento é <span class="var">[forma de pagamento]</span>.<span class="h">10:22 ✓✓</span></div></div></div><div class="chat"><div class="chat-top"><span class="av">M</span><div><b>Marina Costa</b><br><span>Plano 5 Diárias · sem equipamento</span></div></div><div class="chat-corpo"><div class="b-in">Oi, Caverna! Me chamo Marina Costa, vim pelo site e quero fechar o plano 5 Diárias sem equipamento (R$ 265).
+
+Meus dados:
+Nome: Marina Costa
+Data de nascimento: 15/07/2001
+E-mail: marina.c@email.com
+CPF: 123.456.789-09
+Gênero: Feminino<span class="h">10:13</span></div><div class="b-out"><span class="atalho">atalho /5diarias</span>Oi, Marina! Recebi seus dados, valeu! 🙌
+
+Seu pacote de 5 Diárias fica em R$ 265 e vale <span class="var">[validade do pacote]</span>.
+Como você vai usar o seu equipamento, é só trazer tudo no dia. 🧗
+
+Pra ativar: <span class="var">[forma de pagamento]</span>. Depois é só vir nos nossos horários:
+Seg e sex 9h30–17h
+Ter a qui 9h30–20h
+Sáb 10h–12h<span class="h">10:23 ✓✓</span></div></div></div><div class="chat"><div class="chat-top"><span class="av">R</span><div><b>Rafael Alves</b><br><span>Plano 5 Diárias · com equipamento</span></div></div><div class="chat-corpo"><div class="b-in">Oi, Caverna! Me chamo Rafael Alves, vim pelo site e quero fechar o plano 5 Diárias com equipamento (R$ 320).
+
+Meus dados:
+Nome: Rafael Alves
+Data de nascimento: 28/02/1988
+E-mail: rafa.alves@email.com
+CPF: 123.456.789-09
+Gênero: Masculino<span class="h">10:14</span></div><div class="b-out"><span class="atalho">atalho /5diarias</span>Oi, Rafael! Recebi seus dados, valeu! 🙌
+
+Seu pacote de 5 Diárias fica em R$ 320 com equipamento e vale <span class="var">[validade do pacote]</span>.
+Seu equipamento fica separado pra você, é só chegar. 🧗
+
+Pra ativar: <span class="var">[forma de pagamento]</span>. Depois é só vir nos nossos horários:
+Seg e sex 9h30–17h
+Ter a qui 9h30–20h
+Sáb 10h–12h<span class="h">10:24 ✓✓</span></div></div></div></div><div class="rod"><span>Mensagens do site · Respostas · planos</span><span>9</span></div></section><section class="pg"><p class="olho">Mensagem que chega · tipo 2 · planos</p><h2 class="tit"><span class="faixa v">Mensal e</span><span class="faixa l">Trimestral</span></h2><div class="chats quatro"><div class="chat"><div class="chat-top"><span class="av">C</span><div><b>Carla Dias</b><br><span>Plano Mensal · sem equipamento</span></div></div><div class="chat-corpo"><div class="b-in">Oi, Caverna! Me chamo Carla Dias, vim pelo site e quero fechar o plano Mensal sem equipamento (R$ 255).
+
+Meus dados:
+Nome: Carla Dias
+Data de nascimento: 09/09/1998
+E-mail: carla.dias@email.com
+CPF: 123.456.789-09
+Gênero: Feminino<span class="h">10:15</span></div><div class="b-out"><span class="atalho">atalho /mensal</span>Oi, Carla! Que demais ter você com a gente! 🔥
+
+Seu plano Mensal fica em R$ 255/mês, com treino livre o mês todo.
+Como você vai usar o seu equipamento, é só trazer tudo no dia. 🧗
+
+Pra ativar: <span class="var">[forma de pagamento]</span>. A partir de que dia você quer começar?
+Seg e sex 9h30–17h
+Ter a qui 9h30–20h
+Sáb 10h–12h<span class="h">10:25 ✓✓</span></div></div></div><div class="chat"><div class="chat-top"><span class="av">B</span><div><b>Bruno Rocha</b><br><span>Plano Mensal · com equipamento</span></div></div><div class="chat-corpo"><div class="b-in">Oi, Caverna! Me chamo Bruno Rocha, vim pelo site e quero fechar o plano Mensal com equipamento (R$ 285).
+
+Meus dados:
+Nome: Bruno Rocha
+Data de nascimento: 12/05/1993
+E-mail: bruno.r@email.com
+CPF: 123.456.789-09
+Gênero: Masculino<span class="h">10:16</span></div><div class="b-out"><span class="atalho">atalho /mensal</span>Oi, Bruno! Que demais ter você com a gente! 🔥
+
+Seu plano Mensal fica em R$ 285/mês com equipamento, com treino livre o mês todo.
+Seu equipamento fica separado pra você, é só chegar. 🧗
+
+Pra ativar: <span class="var">[forma de pagamento]</span>. A partir de que dia você quer começar?
+Seg e sex 9h30–17h
+Ter a qui 9h30–20h
+Sáb 10h–12h<span class="h">10:26 ✓✓</span></div></div></div><div class="chat"><div class="chat-top"><span class="av">S</span><div><b>Sofia Nunes</b><br><span>Plano Trimestral · sem equipamento</span></div></div><div class="chat-corpo"><div class="b-in">Oi, Caverna! Me chamo Sofia Nunes, vim pelo site e quero fechar o plano Trimestral sem equipamento (R$ 736).
+
+Meus dados:
+Nome: Sofia Nunes
+Data de nascimento: 30/01/2003
+E-mail: sofia.nunes@email.com
+CPF: 123.456.789-09
+Gênero: Feminino<span class="h">10:17</span></div><div class="b-out"><span class="atalho">atalho /trimestral</span>Oi, Sofia! Bora evoluir de verdade! 🔥
+
+Seu plano Trimestral fica em R$ 736, três meses de treino livre.
+Como você vai usar o seu equipamento, é só trazer tudo no dia. 🧗
+
+Pra ativar: <span class="var">[forma de pagamento / parcelamento]</span>. A partir de que dia você quer começar?<span class="h">10:27 ✓✓</span></div></div></div><div class="chat"><div class="chat-top"><span class="av">G</span><div><b>Gabriel Melo</b><br><span>Plano Trimestral · com equipamento</span></div></div><div class="chat-corpo"><div class="b-in">Oi, Caverna! Me chamo Gabriel Melo, vim pelo site e quero fechar o plano Trimestral com equipamento (R$ 812).
+
+Meus dados:
+Nome: Gabriel Melo
+Data de nascimento: 21/06/1996
+E-mail: gabi.melo@email.com
+CPF: 123.456.789-09
+Gênero: Prefiro não dizer<span class="h">10:18</span></div><div class="b-out"><span class="atalho">atalho /trimestral</span>Oi, Gabriel! Bora evoluir de verdade! 🔥
+
+Seu plano Trimestral fica em R$ 812 com equipamento, três meses de treino livre.
+Seu equipamento fica separado pra você, é só chegar. 🧗
+
+Pra ativar: <span class="var">[forma de pagamento / parcelamento]</span>. A partir de que dia você quer começar?<span class="h">10:28 ✓✓</span></div></div></div></div><div class="rod"><span>Mensagens do site · Respostas · planos</span><span>10</span></div></section><section class="pg"><p class="olho">Mensagem que chega · tipos 2 e 3</p><h2 class="tit"><span class="faixa v">Mini Curso</span><span class="faixa l">e produtos</span></h2><div class="chats"><div class="chat"><div class="chat-top"><span class="av">L</span><div><b>Luiza Prado</b><br><span>Mini Curso</span></div></div><div class="chat-corpo"><div class="b-in">Oi, Caverna! Me chamo Luiza Prado, vim pelo site e quero fechar o plano Mini Curso (R$ 120).
+
+Meus dados:
+Nome: Luiza Prado
+Data de nascimento: 11/12/1999
+E-mail: luiza.prado@email.com
+CPF: 123.456.789-09
+Gênero: Feminino<span class="h">15:20</span></div><div class="b-out"><span class="atalho">atalho /minicurso</span>Oi, Luiza! Que legal que você quer aprender com a gente! 🙌
+
+O Mini Curso custa R$ 120 e é o básico da escalada com orientação da equipe.
+
+A próxima turma é <span class="var">[data e horário da turma]</span>. Posso confirmar sua vaga?
+Pra garantir: <span class="var">[forma de pagamento]</span>.<span class="h">15:24 ✓✓</span></div></div></div><div class="chat"><div class="chat-top"><span class="av">T</span><div><b>Thiago</b><br><span>Loja · interesse em produto</span></div></div><div class="chat-corpo"><div class="b-in">Oi, Caverna! Me chamo Thiago, vim pelo site e tenho interesse no produto Camiseta Caverna.<span class="h">16:05</span></div><div class="b-out"><span class="atalho">atalho /produto</span>Oi, Thiago! Que bom que curtiu! 😍
+
+A <span class="var">[nome do produto]</span> sai R$ <span class="var">[valor]</span>. <span class="var">[Qual tamanho / cor você prefere?]</span>
+
+Dá pra retirar aqui na Caverna (R. Tibagi, 674 · Centro) no nosso horário. Quer que eu separe pra você?<span class="h">16:07 ✓✓</span></div></div></div></div><div class="caixa"><h3>Antes de salvar os atalhos, preencha</h3><ul class="lista"><li><span class="var">[forma de pagamento]</span>: ex. “Pix na chave X ou cartão aqui na recepção”.</li><li><span class="var">[validade do pacote]</span>: por quanto tempo valem as 5 Diárias.</li><li><span class="var">[data e horário da turma]</span>: a próxima turma do Mini Curso.</li><li><span class="var">[nome do produto]</span>, <span class="var">[valor]</span>: muda a cada produto.</li></ul></div><div class="rod"><span>Mensagens do site · Respostas · mini curso e produtos</span><span>11</span></div></section></body></html>

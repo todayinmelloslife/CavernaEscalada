@@ -47,7 +47,7 @@ function abre(bt){
   voltarFoco=bt; erroEl.textContent='';
   const pl=atual.tipo==='plano';
   extra.hidden=!pl; eqBox.hidden=!(pl&&atual.precoEq);
-  ['nasc','cpf','genero'].forEach(n=>f(n).required=pl);
+  ['nasc','email','cpf','genero'].forEach(n=>f(n).required=pl);
   tagPlano.hidden=atual.tipo==='geral';
   tagPlano.textContent=pl?'Plano '+atual.plano+' · R$ '+atual.preco:'Produto: '+atual.item;
   $('#m-tit').innerHTML=pl?'<span class="faixa vermelho">Fechar meu</span> <span class="faixa laranja">plano</span>':'<span class="faixa vermelho">Fala com</span> <span class="faixa laranja">a Caverna</span>';
@@ -74,13 +74,14 @@ form.addEventListener('submit',e=>{
   if(nome.length<2) return erro('Escreve seu nome pra gente saber com quem fala.','nome');
   let msg;
   if(atual.tipo==='plano'){
-    const nasc=f('nasc').value, cpf=f('cpf').value, gen=f('genero').value;
+    const nasc=f('nasc').value, email=f('email').value.trim(), cpf=f('cpf').value, gen=f('genero').value;
     if(!nasc||nasc<'1920-01-01'||new Date(nasc)>new Date()) return erro('Coloca sua data de nascimento.','nasc');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return erro('Coloca um e-mail válido, tipo voce@email.com.','email');
     if(!cpfOk(cpf)) return erro('Esse CPF não parece certo. Confere os números?','cpf');
     if(!gen) return erro('Escolhe uma opção de gênero.','genero');
     const com=atual.precoEq&&form.querySelector('[name=eq]:checked').value==='com';
     const det=atual.precoEq?(com?' com equipamento (R$ '+atual.precoEq+')':' sem equipamento (R$ '+atual.preco+')'):' (R$ '+atual.preco+')';
-    msg='Oi, Caverna! Me chamo '+nome+', vim pelo site e quero fechar o plano '+atual.plano+det+'.\n\nMeus dados:\nNome: '+nome+'\nData de nascimento: '+dataBR(nasc)+'\nCPF: '+cpf+'\nGênero: '+gen;
+    msg='Oi, Caverna! Me chamo '+nome+', vim pelo site e quero fechar o plano '+atual.plano+det+'.\n\nMeus dados:\nNome: '+nome+'\nData de nascimento: '+dataBR(nasc)+'\nE-mail: '+email+'\nCPF: '+cpf+'\nGênero: '+gen;
     atual.item=atual.plano+(atual.precoEq?(com?' · com equipamento':' · sem equipamento'):'');
   } else if(atual.tipo==='produto'){
     msg='Oi, Caverna! Me chamo '+nome+', vim pelo site e tenho interesse no produto '+atual.item+'.';
@@ -89,7 +90,7 @@ form.addEventListener('submit',e=>{
   }
   ss.set('cv_nome',nome);
   post('clique',{tipo:atual.tipo,botao:atual.tipo==='plano'?'Planos · '+atual.plano:atual.tipo==='produto'?'Produtos · '+atual.item:atual.botao,item:atual.item,nome,origem:origemFinal(),visitante:ck('cv_ok')==='1'?ck('cv_id')||'':'',retorno});
-  ['nasc','cpf'].forEach(n=>f(n).value='');
+  ['nasc','cpf','email'].forEach(n=>f(n).value='');
   const url='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
   fecha();
   setTimeout(()=>{location.href=url},120);

@@ -29,6 +29,7 @@ const ok=(c,m)=>{if(!c){console.error('FALHOU: '+m);process.exitCode=1}else cons
   ok(await p.isVisible('#m-eq'),'plano mensal mostra opção de equipamento');
   ok((await p.inputValue('[name=nome]'))==='Ana Teste','nome já vem preenchido');
   await p.fill('[name=nasc]','1995-04-20');
+  await p.fill('[name=email]','ana@teste.com');
   await p.fill('[name=cpf]','11111111111');
   await p.selectOption('[name=genero]','Feminino');
   await p.click('#form-wa [type=submit]');
@@ -38,7 +39,7 @@ const ok=(c,m)=>{if(!c){console.error('FALHOU: '+m);process.exitCode=1}else cons
   await p.check('[name=eq][value=com]');
   await Promise.all([p.waitForURL('https://wa.me/**'),p.click('#form-wa [type=submit]')]);
   ok(wa.startsWith('Oi, Caverna! Me chamo Ana Teste, vim pelo site e quero fechar o plano Mensal com equipamento (R$ 285).'),'mensagem do plano: '+wa.split('\n')[0]);
-  ok(wa.includes('CPF: 529.982.247-25')&&wa.includes('Data de nascimento: 20/04/1995')&&wa.includes('Gênero: Feminino'),'dados do formulário vão na mensagem');
+  ok(wa.includes('CPF: 529.982.247-25')&&wa.includes('Data de nascimento: 20/04/1995')&&wa.includes('Gênero: Feminino')&&wa.includes('E-mail: ana@teste.com'),'dados do formulário vão na mensagem');
 
   await p.goto(BASE+'/');
   await p.click('[data-plano="Mini Curso"]');
