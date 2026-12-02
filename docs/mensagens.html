@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Mensagens do site · Caverna</title>
+<style>
+@font-face{font-family:'Fraunces';font-weight:900;src:url(fraunces.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-weight:500 900;src:url(montserrat.woff2) format('woff2')}
+@page{size:A4;margin:0}
+:root{--preto:#0a090b;--preto2:#151317;--branco:#f4f4ef;--cinza:#bdb7c2;--laranja:#fb691e;--laranja2:#ea5a10;--vermelho:#a3291a;--roxo:#7349f5;--roxo2:#6717a0;--rosa:#fd44a6;--verde:#2fac66;--amarelo:#f2a93b;--linha:rgba(244,244,239,.25)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--preto);color:var(--branco);font:500 11pt/1.5 'Montserrat',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg{width:210mm;height:297mm;padding:16mm 16mm 14mm;position:relative;overflow:hidden;page-break-after:always;display:flex;flex-direction:column;gap:6mm}
+.pg:last-child{page-break-after:auto}
+.rod{position:absolute;left:16mm;right:16mm;bottom:8mm;display:flex;justify-content:space-between;font-size:8pt;color:var(--cinza);letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.rod b{color:var(--rosa)}
+.faixa{display:inline-block;color:#fff;font-weight:900;text-transform:uppercase;line-height:1;padding:.14em .3em .1em;transform:rotate(-2deg);box-shadow:0 .08em .2em rgba(0,0,0,.35)}
+.v{background:var(--vermelho)}.l{background:var(--laranja2)}
+.tit{margin:0;font-size:26pt;display:flex;flex-direction:column;align-items:flex-start;gap:1mm}
+.tit .l{margin-left:8mm}
+.olho{margin:0;color:var(--laranja);font-weight:800;font-size:8.5pt;letter-spacing:.16em;text-transform:uppercase;display:flex;align-items:center;gap:3mm}
+.olho::before{content:"";width:7mm;height:1.2mm;background:currentColor;border-radius:1mm}
+p{margin:0}
+.cinza{color:var(--cinza)}
+.num{font:900 1em/1 'Fraunces',serif;font-variation-settings:'SOFT' 100,'opsz' 144}
+
+/* capa */
+.capa{justify-content:center;align-items:flex-start;background:radial-gradient(90% 60% at 100% 0%,#3a1660 0%,transparent 70%),radial-gradient(70% 50% at 0% 100%,rgba(251,105,30,.25),transparent 70%),var(--preto)}
+.capa .logo{width:62mm;height:62mm;border-radius:50%;background:var(--branco);padding:1.2mm;transform:rotate(10deg);box-shadow:0 6mm 14mm rgba(0,0,0,.6);position:absolute;right:16mm;top:24mm}
+.capa h1{margin:0;font-size:44pt;display:flex;flex-direction:column;align-items:flex-start;gap:2mm}
+.capa .grande{font:900 54pt/1 'Fraunces',serif;font-variation-settings:'SOFT' 100,'opsz' 144;margin-bottom:3mm}
+.capa .l{margin-left:12mm}
+.capa .sub{max-width:140mm;font-size:13pt;color:#e2dde5;margin-top:8mm}
+.pills{list-style:none;margin:8mm 0 0;padding:0;display:flex;flex-direction:column;gap:4mm;width:120mm}
+.pills li{position:relative;border:.6mm solid rgba(244,244,239,.85);border-radius:20mm;padding:3mm 6mm 3mm 20mm;min-height:14mm;display:flex;align-items:center;font-size:11pt}
+.pills li b{font-weight:900;margin-right:2mm}
+.bola{position:absolute;left:-2mm;top:50%;transform:translateY(-50%);width:15mm;height:15mm;border-radius:50%;display:grid;place-items:center;font-size:15pt}
+.b-v{background:var(--vermelho)}.b-a{background:var(--amarelo)}.b-l{background:var(--laranja)}.b-g{background:var(--verde)}.b-r{background:var(--roxo)}.b-p{background:var(--rosa)}
+
+/* blocos */
+.caixa{border:.5mm solid var(--linha);border-radius:6mm;padding:5mm 6mm;background:var(--preto2)}
+.passos{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}
+.passo{border:.5mm solid var(--linha);border-radius:5mm;padding:12mm 4mm 4mm;position:relative;font-size:9pt}
+.passo b{display:block;font-weight:900;text-transform:uppercase;font-size:9.5pt;margin-bottom:1mm}
+.passo .n{position:absolute;top:3.5mm;left:4mm;width:7mm;height:7mm;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:9pt;color:var(--preto)}
+
+/* whatsapp */
+.zap{background:#0b141a;border-radius:6mm;padding:5mm;display:flex;flex-direction:column;gap:3mm;border:.5mm solid #1f2c33}
+.zap-top{display:flex;align-items:center;gap:3mm;font-size:9pt;color:#aebac1;padding-bottom:3mm;border-bottom:.4mm solid #1f2c33}
+.zap-top img{width:9mm;height:9mm;border-radius:50%;background:var(--branco);padding:.3mm}
+.zap-top b{color:#e9edef;font-size:10pt}
+.bal{align-self:flex-end;max-width:92%;background:#005c4b;color:#e9edef;border-radius:3mm 0 3mm 3mm;padding:2.5mm 3.5mm 2mm;font-size:10pt;line-height:1.45;white-space:pre-line;position:relative}
+.bal .h{display:block;text-align:right;font-size:7pt;color:#8fc3b8;margin-top:1mm}
+.var{background:rgba(251,105,30,.25);border-bottom:.4mm dashed var(--laranja);padding:0 .6mm;border-radius:.6mm;color:#fff;font-weight:700}
+
+table{width:100%;border-collapse:collapse;font-size:9pt}
+th{text-align:left;font-size:7.5pt;letter-spacing:.1em;text-transform:uppercase;color:var(--cinza);padding:2mm 2.5mm;border-bottom:.5mm solid var(--linha)}
+td{padding:2.2mm 2.5mm;border-bottom:.3mm solid rgba(244,244,239,.1);vertical-align:top}
+td.m{color:#e9edef}
+.tag{display:inline-block;border:.4mm solid var(--laranja);border-radius:10mm;padding:0 2.5mm;font-size:8pt;font-weight:700;white-space:nowrap}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.campos{display:flex;flex-direction:column;gap:2mm}
+.campo{border:.5mm solid rgba(244,244,239,.5);border-radius:10mm;padding:2mm 4mm;font-size:9pt;display:flex;justify-content:space-between}
+.campo span{color:var(--cinza);font-size:8pt;text-align:right}
+.campo{gap:3mm;align-items:center}
+.nota{font-size:8.5pt;color:var(--cinza)}
+.alerta{color:#ff8a7a;font-weight:700}
+h3{margin:0 0 2mm;font-size:11pt;font-weight:900;text-transform:uppercase}
+.lista{margin:0;padding-left:5mm;font-size:9.5pt}
+.lista li{margin-bottom:1.5mm}
+</style></head><body>
+
+<!-- 1. CAPA -->
+<section class="pg capa">
+ <img class="logo" src="logo.svg" alt="">
+ <p class="olho">Site cavernaescalada.com.br</p>
+ <h1><span class="grande">Mensagens</span><span class="faixa v">do site</span><span class="faixa l">da Caverna</span></h1>
+ <p class="sub">Tudo o que o site escreve no WhatsApp quando alguém aperta um botão, e todos os avisos que a pessoa pode ver no caminho.</p>
+ <ul class="pills">
+  <li><span class="bola b-v">💬</span><b>3</b> tipos de mensagem</li>
+  <li><span class="bola b-a">👆</span><b>16</b> botões de WhatsApp + 1 por produto</li>
+  <li><span class="bola b-l">🧗</span><b>5</b> planos com mensagem própria</li>
+  <li><span class="bola b-g">✍️</span><b>1</b> pergunta em todos: o nome</li>
+ </ul>
+ <div class="rod"><span>Caverna Ginásio de Escalada · Curitiba</span><b>Powered by NPW</b></div>
+</section>
+
+<!-- 2. COMO FUNCIONA -->
+<section class="pg">
+ <p class="olho">Antes de tudo</p>
+ <h2 class="tit"><span class="faixa v">Como funciona</span><span class="faixa l">o botão</span></h2>
+ <p>Nenhum botão manda mensagem pronta sem a pessoa se apresentar. Todo botão de WhatsApp do site abre primeiro uma janelinha pedindo o <b>nome</b>. O nome entra na mensagem e também aparece no painel do administrador.</p>
+ <div class="passos">
+  <div class="passo"><span class="n" style="background:var(--vermelho);color:#fff">1</span><b>Aperta o botão</b>Em qualquer lugar do site.</div>
+  <div class="passo"><span class="n" style="background:var(--amarelo)">2</span><b>Coloca o nome</b>Nos planos, também nascimento, CPF, gênero e equipamento.</div>
+  <div class="passo"><span class="n" style="background:var(--laranja)">3</span><b>Abre o WhatsApp</b>Com a mensagem já escrita, é só enviar.</div>
+  <div class="passo"><span class="n" style="background:var(--verde)">4</span><b>Fica no painel</b>Nome, botão, plano, de onde veio e aparelho.</div>
+ </div>
+ <div class="caixa">
+  <h3>Os 3 tipos de mensagem</h3>
+  <table>
+   <tr><th>Tipo</th><th>Quando aparece</th><th>O que pede</th></tr>
+   <tr><td><span class="tag">Geral</span></td><td>Botões “Quero experimentar”, “Fale com a gente”, setinhas dos cards, “Como chegar?” e outros</td><td>Nome</td></tr>
+   <tr><td><span class="tag">Plano</span></td><td>Botões “Quero…” de cada plano</td><td>Nome, data de nascimento, CPF, gênero, com/sem equipamento</td></tr>
+   <tr><td><span class="tag">Produto</span></td><td>Botão “Quero esse” na Loja da Caverna</td><td>Nome</td></tr>
+  </table>
+ </div>
+ <div class="caixa">
+  <h3>O que fica guardado e o que não fica</h3>
+  <p class="nota" style="color:var(--branco)">No painel ficam: <b>nome, botão apertado, plano ou produto, de onde a pessoa veio</b> (Instagram, Google, direto…), <b>celular ou computador</b> e se ela <b>já tinha visitado</b> antes.</p>
+  <p class="nota" style="margin-top:2mm"><b class="alerta">CPF e data de nascimento não ficam guardados no site.</b> Eles vão só dentro da mensagem do WhatsApp, por segurança e por causa da LGPD.</p>
+ </div>
+ <div class="rod"><span>Mensagens do site · Como funciona</span><span>2</span></div>
+</section>
+
+<!-- 3. GERAL -->
+<section class="pg">
+ <p class="olho">Tipo 1</p>
+ <h2 class="tit"><span class="faixa v">Botões</span><span class="faixa l">gerais</span></h2>
+ <p>É a mesma mensagem para todos os botões gerais. O que muda é só o registro no painel, que mostra qual botão a pessoa apertou.</p>
+ <div class="zap">
+  <div class="zap-top"><img src="logo.svg" alt=""><div><b>Caverna Escalada</b><br>(41) 99201-7347</div></div>
+  <div class="bal">Oi, Caverna! Me chamo <span class="var">[nome]</span>, vim pelo site e quero conhecer a Caverna.<span class="h">14:32 ✓✓</span></div>
+ </div>
+ <div class="caixa">
+  <h3>Onde ficam esses botões</h3>
+  <table>
+   <tr><th>Parte do site</th><th>Texto do botão</th><th>Aparece no painel como</th></tr>
+   <tr><td>Menu do topo</td><td>Fale com a gente</td><td class="m">Topo · Fale com a gente</td></tr>
+   <tr><td>Início</td><td>Quero experimentar</td><td class="m">Início · Quero experimentar</td></tr>
+   <tr><td>Primeira vez na escalada?</td><td>Quero experimentar</td><td class="m">Primeira vez · Quero experimentar</td></tr>
+   <tr><td>Por que a Caverna (card 01)</td><td>Setinha ↗</td><td class="m">A Caverna · Horário estendido</td></tr>
+   <tr><td>Por que a Caverna (card 02)</td><td>Setinha ↗</td><td class="m">A Caverna · Comunidade e eventos</td></tr>
+   <tr><td>Por que a Caverna (card 03)</td><td>Setinha ↗</td><td class="m">A Caverna · Pra quem nunca escalou</td></tr>
+   <tr><td>Por que a Caverna (card 04)</td><td>Setinha ↗</td><td class="m">A Caverna · Spray wall gigante</td></tr>
+   <tr><td>Nossa história</td><td>Agendar uma visita</td><td class="m">História · Agendar uma visita</td></tr>
+   <tr><td>Bora sair da rotina?</td><td>Quero ir com a galera</td><td class="m">Passeio · Quero ir com a galera</td></tr>
+   <tr><td>Onde estamos</td><td>Como chegar?</td><td class="m">Contato · Como chegar?</td></tr>
+   <tr><td>Rodapé</td><td>(41) 99201-7347</td><td class="m">Rodapé · Telefone</td></tr>
+  </table>
+ </div>
+ <div class="rod"><span>Mensagens do site · Botões gerais</span><span>3</span></div>
+</section>
+
+<!-- 4. PLANOS -->
+<section class="pg">
+ <p class="olho">Tipo 2</p>
+ <h2 class="tit"><span class="faixa v">Botões</span><span class="faixa l">dos planos</span></h2>
+ <div class="duas">
+  <div class="campos">
+   <h3>O formulário</h3>
+   <div class="campo">Seu nome <span>obrigatório</span></div>
+   <div class="campo">Data de nascimento <span>obrigatório</span></div>
+   <div class="campo">CPF <span>conferido pelo site</span></div>
+   <div class="campo">Gênero <span>Feminino · Masculino · Não-binário · Prefiro não dizer</span></div>
+   <div class="campo">Equipamento <span>Tenho o meu · Quero emprestado</span></div>
+   <p class="nota">A pergunta do equipamento só aparece nos planos que têm preço com equipamento. O Mini Curso não tem.</p>
+  </div>
+  <div class="zap">
+   <div class="zap-top"><img src="logo.svg" alt=""><div><b>Caverna Escalada</b><br>(41) 99201-7347</div></div>
+   <div class="bal">Oi, Caverna! Me chamo <span class="var">[nome]</span>, vim pelo site e quero fechar o plano <span class="var">[plano]</span> <span class="var">[com/sem equipamento (R$ valor)]</span>.
+
+Meus dados:
+Nome: <span class="var">[nome]</span>
+Data de nascimento: <span class="var">[dd/mm/aaaa]</span>
+CPF: <span class="var">[000.000.000-00]</span>
+Gênero: <span class="var">[gênero]</span><span class="h">14:32 ✓✓</span></div>
+  </div>
+ </div>
+ <div class="caixa">
+  <h3>Como fica a primeira linha em cada plano</h3>
+  <table>
+   <tr><th>Plano</th><th>Escolheu “Tenho o meu”</th><th>Escolheu “Quero emprestado”</th></tr>
+   <tr><td><b>Diária</b></td><td class="m">…quero fechar o plano Diária sem equipamento (R$ 55).</td><td class="m">…quero fechar o plano Diária com equipamento (R$ 68).</td></tr>
+   <tr><td><b>5 Diárias</b></td><td class="m">…quero fechar o plano 5 Diárias sem equipamento (R$ 265).</td><td class="m">…quero fechar o plano 5 Diárias com equipamento (R$ 320).</td></tr>
+   <tr><td><b>Mensal</b></td><td class="m">…quero fechar o plano Mensal sem equipamento (R$ 255).</td><td class="m">…quero fechar o plano Mensal com equipamento (R$ 285).</td></tr>
+   <tr><td><b>Trimestral</b></td><td class="m">…quero fechar o plano Trimestral sem equipamento (R$ 736).</td><td class="m">…quero fechar o plano Trimestral com equipamento (R$ 812).</td></tr>
+   <tr><td><b>Mini Curso</b></td><td class="m" colspan="2">…quero fechar o plano Mini Curso (R$ 120).</td></tr>
+  </table>
+  <p class="nota" style="margin-top:2mm">Os nomes e preços vêm do painel (aba Planos e site). Se mudar lá, a mensagem muda sozinha.</p>
+ </div>
+ <div class="rod"><span>Mensagens do site · Planos</span><span>4</span></div>
+</section>
+
+<!-- 5. EXEMPLO + PRODUTO -->
+<section class="pg">
+ <p class="olho">Exemplo de verdade</p>
+ <h2 class="tit"><span class="faixa v">Como chega</span><span class="faixa l">no celular</span></h2>
+ <div class="duas">
+  <div class="zap">
+   <div class="zap-top"><img src="logo.svg" alt=""><div><b>Caverna Escalada</b><br>Plano Mensal</div></div>
+   <div class="bal">Oi, Caverna! Me chamo Ana Souza, vim pelo site e quero fechar o plano Mensal com equipamento (R$ 285).
+
+Meus dados:
+Nome: Ana Souza
+Data de nascimento: 20/04/1995
+CPF: 529.982.247-25
+Gênero: Feminino<span class="h">14:32 ✓✓</span></div>
+  </div>
+  <div class="zap">
+   <div class="zap-top"><img src="logo.svg" alt=""><div><b>Caverna Escalada</b><br>Botão geral</div></div>
+   <div class="bal">Oi, Caverna! Me chamo Pedro, vim pelo site e quero conhecer a Caverna.<span class="h">09:41 ✓✓</span></div>
+  </div>
+ </div>
+ <p class="olho" style="margin-top:4mm">Tipo 3</p>
+ <h2 class="tit"><span class="faixa v">Botão</span><span class="faixa l">dos produtos</span></h2>
+ <p>Na Loja da Caverna, cada produto tem o botão <b>“Quero esse”</b>. Ele pede só o nome e já leva o nome do produto na mensagem.</p>
+ <div class="zap">
+  <div class="zap-top"><img src="logo.svg" alt=""><div><b>Caverna Escalada</b><br>Loja</div></div>
+  <div class="bal">Oi, Caverna! Me chamo <span class="var">[nome]</span>, vim pelo site e tenho interesse no produto <span class="var">[nome do produto]</span>.<span class="h">16:05 ✓✓</span></div>
+ </div>
+ <p class="nota">No painel aparece como <b>Produtos · [nome do produto]</b>. A seção Loja só aparece no site quando tiver pelo menos um produto visível.</p>
+ <div class="rod"><span>Mensagens do site · Exemplos e produtos</span><span>5</span></div>
+</section>
+
+<!-- 6. AVISOS -->
+<section class="pg">
+ <p class="olho">No caminho</p>
+ <h2 class="tit"><span class="faixa v">Avisos que</span><span class="faixa l">podem aparecer</span></h2>
+ <div class="caixa">
+  <h3>No formulário, se faltar alguma coisa</h3>
+  <table>
+   <tr><th>Quando</th><th>O que a pessoa lê</th></tr>
+   <tr><td>Não colocou o nome</td><td class="alerta">Escreve seu nome pra gente saber com quem fala.</td></tr>
+   <tr><td>Não colocou a data de nascimento (planos)</td><td class="alerta">Coloca sua data de nascimento.</td></tr>
+   <tr><td>CPF com número errado (planos)</td><td class="alerta">Esse CPF não parece certo. Confere os números?</td></tr>
+   <tr><td>Não escolheu o gênero (planos)</td><td class="alerta">Escolhe uma opção de gênero.</td></tr>
+  </table>
+ </div>
+ <div class="caixa">
+  <h3>Textos fixos da janelinha</h3>
+  <table>
+   <tr><th>Onde</th><th>Texto</th></tr>
+   <tr><td>Título (botões gerais e produtos)</td><td><span class="faixa v" style="font-size:9pt">Fala com</span> <span class="faixa l" style="font-size:9pt">a Caverna</span></td></tr>
+   <tr><td>Título (planos)</td><td><span class="faixa v" style="font-size:9pt">Fechar meu</span> <span class="faixa l" style="font-size:9pt">plano</span></td></tr>
+   <tr><td>Etiqueta (planos)</td><td><span class="tag">Plano Mensal · R$ 255</span></td></tr>
+   <tr><td>Etiqueta (produtos)</td><td><span class="tag">Produto: Camiseta Caverna</span></td></tr>
+   <tr><td>Aviso de privacidade (planos)</td><td>Seus dados vão direto para o WhatsApp da Caverna. O site não guarda seu CPF nem sua data de nascimento.</td></tr>
+   <tr><td>Botão final</td><td><span class="tag" style="border-color:var(--verde)">Abrir o WhatsApp</span></td></tr>
+  </table>
+ </div>
+ <div class="caixa">
+  <h3>Aviso de cookies (primeira visita)</h3>
+  <p>Usamos cookies para saber de onde você chegou no site e quantas pessoas clicam nos botões. Nada é vendido nem compartilhado.</p>
+  <p style="margin-top:2mm"><span class="tag">Aceitar</span> &nbsp; <span class="tag" style="border-color:var(--branco)">Só o necessário</span></p>
+  <p class="nota" style="margin-top:2mm">Quem escolhe “Só o necessário” continua podendo usar todos os botões; o painel só não sabe se é a mesma pessoa voltando.</p>
+ </div>
+ <div class="rod"><span>Mensagens do site · Avisos</span><span>6</span></div>
+</section>
+
+</body></html>
