@@ -2,7 +2,8 @@
 declare(strict_types=1);
 ini_set('display_errors','0');ini_set('log_errors','1');error_reporting(E_ALL);
 set_exception_handler(function(Throwable $e){error_log('[caverna] '.get_class($e).': '.$e->getMessage().' @'.$e->getFile().':'.$e->getLine());if(!headers_sent()){http_response_code(500);header('Content-Type: application/json; charset=utf-8');}echo '{"erro":"Erro interno. Tente de novo."}';});
-define('HASH',defined('PASSWORD_ARGON2ID')?PASSWORD_ARGON2ID:PASSWORD_DEFAULT);
+const USUARIO='caverna';
+const SENHA_HASH='$2y$11$G307uggOY1Jel2JOLCCtae0PA62uC2YQkBj.86wFn3XVPHFkEJ21G';
 
 const PADRAO=[
  'whatsapp'=>'5541992017347',
@@ -33,12 +34,38 @@ const FAQ=[
  ['Onde fica a Caverna?','Na R. Tibagi, 674, no Centro de Curitiba (PR).'],
 ];
 
-function cfg_arq(): ?string { foreach ([dirname(__DIR__).'/caverna-config.php',__DIR__.'/config.php'] as $f) if (@is_file($f)) return $f; return null; }
-function cfg(): array { static $c; return $c ??= require cfg_arq(); }
-function up_dir(): string { $d=dirname(__DIR__).'/caverna-uploads'; return (@is_dir($d)||@mkdir($d,0750,true))?$d:__DIR__.'/uploads'; }
+function dados_dir(): string {
+  static $d;
+  if ($d) return $d;
+  $fora=dirname(__DIR__).'/caverna-dados';
+  if ((@is_dir($fora)||@mkdir($fora,0750,true))&&is_writable($fora)) return $d=$fora;
+  $d=__DIR__.'/dados'; if (!is_dir($d)) @mkdir($d,0750,true);
+  if (!is_file($d.'/.htaccess')) @file_put_contents($d.'/.htaccess',"Require all denied\n");
+  return $d;
+}
+function up_dir(): string { $d=dados_dir().'/fotos'; if (!is_dir($d)) @mkdir($d,0750,true); return $d; }
+function sal(): string {
+  static $s; if ($s) return $s;
+  $f=dados_dir().'/sal.php';
+  if (!is_file($f)) @file_put_contents($f,'<?php return '.var_export(bin2hex(random_bytes(32)),true).';',LOCK_EX);
+  return $s=(string)(@include $f);
+}
+const SCHEMA=[
+ "CREATE TABLE IF NOT EXISTS ajustes (k TEXT PRIMARY KEY, v TEXT NOT NULL)",
+ "CREATE TABLE IF NOT EXISTS produtos (id TEXT PRIMARY KEY, nome TEXT NOT NULL, preco TEXT NOT NULL DEFAULT '', descricao TEXT NOT NULL DEFAULT '', foto TEXT NOT NULL DEFAULT '', ativo INTEGER NOT NULL DEFAULT 1, ordem INTEGER NOT NULL DEFAULT 0, criado_em TEXT NOT NULL)",
+ "CREATE TABLE IF NOT EXISTS cliques (id INTEGER PRIMARY KEY AUTOINCREMENT, em TEXT NOT NULL, tipo TEXT NOT NULL, botao TEXT NOT NULL, item TEXT NOT NULL DEFAULT '', nome TEXT NOT NULL DEFAULT '', origem TEXT NOT NULL DEFAULT '', aparelho TEXT NOT NULL DEFAULT '', navegador TEXT NOT NULL DEFAULT '', visitante TEXT NOT NULL DEFAULT '', retorno INTEGER NOT NULL DEFAULT 0, dados TEXT)",
+ "CREATE INDEX IF NOT EXISTS cliques_em ON cliques (em)",
+ "CREATE TABLE IF NOT EXISTS visitas (dia TEXT NOT NULL, origem TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (dia,origem))",
+ "CREATE TABLE IF NOT EXISTS limites (chave TEXT NOT NULL, em TEXT NOT NULL)",
+ "CREATE INDEX IF NOT EXISTS limites_ce ON limites (chave,em)",
+];
 function db(): PDO {
   static $p;
-  if (!$p) { $c=cfg(); $dsn=$c['dsn']??"mysql:host={$c['host']};dbname={$c['name']};charset=utf8mb4"; $p=new PDO($dsn,$c['user']??null,$c['pass']??null,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC,PDO::ATTR_EMULATE_PREPARES=>false]); }
+  if (!$p) {
+    $p=new PDO('sqlite:'.dados_dir().'/caverna.sqlite',null,null,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC]);
+    $p->exec('PRAGMA busy_timeout=5000'); $p->exec('PRAGMA journal_mode=WAL');
+    if ((int)$p->query('PRAGMA user_version')->fetchColumn()<1) { foreach (SCHEMA as $s) $p->exec($s); $p->exec('PRAGMA user_version=1'); }
+  }
   return $p;
 }
 function q(string $sql,array $a=[]): PDOStatement { $s=db()->prepare($sql); $s->execute($a); return $s; }
@@ -50,7 +77,7 @@ function e($s): string { return htmlspecialchars((string)$s,ENT_QUOTES|ENT_SUBST
 function https(): bool { return (!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off')||($_SERVER['HTTP_X_FORWARDED_PROTO']??'')==='https'||($_SERVER['SERVER_PORT']??'')==='443'; }
 function local(): bool { return in_array(explode(':',$_SERVER['HTTP_HOST']??'')[0],['localhost','127.0.0.1'],true); }
 function ip(): string { return substr($_SERVER['REMOTE_ADDR']??'?',0,45); }
-function iph(): string { return substr(hash('sha256',ip().'|'.(cfg()['sal']??'')),0,32); }
+function iph(): string { return substr(hash('sha256',ip().'|'.sal()),0,32); }
 function cabecalhos(string $csp): void {
   header('X-Content-Type-Options: nosniff'); header('X-Frame-Options: DENY'); header('Referrer-Policy: strict-origin-when-cross-origin');
   header('Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()');
@@ -73,12 +100,9 @@ function sessao(): void {
   $_SESSION['vis']=time();
   $_SESSION['csrf']??=bin2hex(random_bytes(24));
 }
-function admin(): array {
+function admin(): void {
   sessao();
-  if (empty($_SESSION['uid'])) erro('não autenticado',401);
-  $r=q('SELECT id,usuario,nome,sess_ver,dono,pendente FROM admins WHERE id=?',[$_SESSION['uid']])->fetch();
-  if (!$r||$r['pendente']||(int)$r['sess_ver']!==(int)($_SESSION['sv']??-1)) { $_SESSION=[]; erro('sessão encerrada, entre de novo',401); }
-  return $r;
+  if (($_SESSION['uid']??'')!==USUARIO) erro('não autenticado',401);
 }
 function origem_ok(): bool {
   $o=$_SERVER['HTTP_ORIGIN']??($_SERVER['HTTP_REFERER']??'');
@@ -106,13 +130,7 @@ function limite(string $chave,int $max,int $seg): bool {
   q('INSERT INTO limites (chave,em) VALUES (?,?)',[$chave,agora()]);
   return true;
 }
-function senha_ok(string $p): ?string {
-  if (strlen($p)<10) return 'A senha precisa ter pelo menos 10 caracteres.';
-  if (strlen($p)>200) return 'Senha longa demais.';
-  if (!preg_match('/\d/',$p)||!preg_match('/[A-Za-z]/',$p)) return 'Use letras e números na senha.';
-  return null;
-}
-function chave(): string { return sodium_crypto_generichash('caverna-dados|'.(cfg()['sal']??''),'',SODIUM_CRYPTO_SECRETBOX_KEYBYTES); }
+function chave(): string { return sodium_crypto_generichash('caverna-dados|'.sal(),'',SODIUM_CRYPTO_SECRETBOX_KEYBYTES); }
 function cifra(array $d): string { $n=random_bytes(SODIUM_CRYPTO_SECRETBOX_NONCEBYTES); return base64_encode($n.sodium_crypto_secretbox(json_encode($d,JSON_UNESCAPED_UNICODE),$n,chave())); }
 function decifra(?string $s): array { if (!$s) return []; $b=base64_decode($s,true); if ($b===false||strlen($b)<40) return []; $r=sodium_crypto_secretbox_open(substr($b,24),substr($b,0,24),chave()); return $r===false?[]:(json_decode($r,true)?:[]); }
 function produtos(bool $todos=false): array {

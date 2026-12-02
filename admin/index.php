@@ -1,7 +1,6 @@
 <?php
 declare(strict_types=1);
 require dirname(__DIR__).'/lib.php';
-if (!cfg_arq()) { header('Location: ../install.php'); exit; }
 cabecalhos("default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'");
 header('Cache-Control: no-store'); header('X-Robots-Tag: noindex, nofollow');
 ?><!doctype html>
@@ -24,20 +23,6 @@ header('Cache-Control: no-store'); header('X-Robots-Tag: noindex, nofollow');
   <label>Senha<input name="senha" type="password" autocomplete="current-password" required></label>
   <p class="erro" id="login-erro" role="alert" hidden></p>
   <button class="bt">Entrar</button>
-  <button type="button" class="link" data-troca="cad">Não tem conta? Criar conta</button>
- </form>
- <form class="login-caixa" id="f-cad" hidden>
-  <img class="logo" src="../assets/logo.svg" alt="Caverna" width="72" height="72">
-  <h1>Criar conta</h1>
-  <p class="nota">Depois de criar, a administradora precisa aprovar seu acesso.</p>
-  <label>Seu nome<input name="nome" autocomplete="name" required maxlength="80"></label>
-  <label>Usuário <small>(para entrar)</small><input name="usuario" autocomplete="username" autocapitalize="none" required maxlength="30"></label>
-  <label>Senha <small>(10+ caracteres, letras e números)</small><input name="senha" type="password" autocomplete="new-password" required></label>
-  <label>Repita a senha<input name="senha2" type="password" autocomplete="new-password" required></label>
-  <p class="erro" id="cad-erro" role="alert" hidden></p>
-  <p class="ok" id="cad-ok" hidden>Pedido enviado! Assim que a administradora aprovar, é só entrar com esse usuário e senha.</p>
-  <button class="bt">Pedir acesso</button>
-  <button type="button" class="link" data-troca="login">Já tenho conta. Entrar</button>
  </form>
 </main>
 
@@ -49,9 +34,8 @@ header('Cache-Control: no-store'); header('X-Robots-Tag: noindex, nofollow');
     <button role="tab" data-aba="cliques" aria-selected="true">Cliques</button>
     <button role="tab" data-aba="produtos">Produtos</button>
     <button role="tab" data-aba="site">Planos e site</button>
-    <button role="tab" data-aba="conta">Conta</button>
    </nav>
-   <a class="ver" href="../" target="_blank" rel="noopener">Ver site ↗</a>
+   <a class="ver" href="../" target="_blank" rel="noopener">Ver site ↗</a><button class="ver sair" id="sair">Sair</button>
   </div>
  </header>
 
@@ -117,22 +101,6 @@ header('Cache-Control: no-store'); header('X-Robots-Tag: noindex, nofollow');
   </form>
  </section>
 
- <section class="aba" id="aba-conta" hidden>
-  <div class="topo-aba"><h1>Sua conta</h1></div>
-  <form id="f-senha" class="caixa estreita">
-   <h2>Trocar senha</h2>
-   <label>Senha atual<input name="atual" type="password" autocomplete="current-password" required></label>
-   <label>Senha nova <small>(10+ caracteres, letras e números)</small><input name="nova" type="password" autocomplete="new-password" required></label>
-   <label>Repita a nova<input name="nova2" type="password" autocomplete="new-password" required></label>
-   <button class="bt">Trocar senha</button>
-  </form>
-  <div class="caixa" id="equipe" hidden>
-   <h2>Equipe</h2>
-   <p class="nota">Quem cria conta na tela de entrada aparece aqui e só entra depois que você aprovar.</p>
-   <div id="lista-equipe" class="lista-equipe"></div>
-  </div>
-  <button class="bt contorno" id="sair">Sair do painel</button>
- </section>
 </div>
 
 <dialog id="d-clique"><div class="d-clique">
