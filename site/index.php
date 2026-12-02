@@ -1,7 +1,6 @@
 <?php
 declare(strict_types=1);
 require __DIR__.'/lib.php';
-if (!cfg_arq()) { header('Location: install.php'); exit; }
 cabecalhos(CSP);
 header('Cache-Control: no-cache');
 $wa=ajuste('whatsapp'); $ig=ajuste('instagram'); $planos=ajuste('planos'); $hor=ajuste('horarios'); $capa=ajuste('capa'); $prods=produtos();
@@ -45,7 +44,7 @@ $seta='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="
   <a href="#home" class="marca"><img class="logo" src="assets/logo.svg" alt="Caverna Ginásio de Escalada" width="52" height="52"><span class="marca-t">Caverna</span></a>
   <button class="menu-bt" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span><span></span></button>
   <nav id="menu" aria-label="Principal">
-   <a href="#primeira-vez">Primeira vez</a><a href="#porque">A Caverna</a><a href="#planos">Planos</a><?php if ($prods): ?><a href="#produtos">Loja</a><?php endif ?><a href="#duvidas">Dúvidas</a><a href="#local">Contato</a>
+   <a href="#primeira-vez">Primeira vez</a><a href="#porque">A Caverna</a><a href="#planos">Planos</a><?php if ($prods): ?><a href="#produtos">Loja</a><?php endif ?><a href="#duvidas">Dúvidas</a><a href="#local">Contato</a><a href="admin/" class="adm">Administrador</a>
    <button class="pill-bt laranja" data-wa="geral" data-botao="Topo · Fale com a gente">Fale com a gente</button>
   </nav>
  </div>

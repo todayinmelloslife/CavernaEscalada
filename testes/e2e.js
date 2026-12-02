@@ -1,6 +1,6 @@
 // Uso: BASE=http://127.0.0.1:8090 USU=caverna SENHA=... node testes/e2e.js
 const {chromium}=require('playwright');
-const BASE=process.env.BASE||'http://127.0.0.1:8090', USU=process.env.USU||'caverna', SENHA=process.env.SENHA||'caverna2026xy';
+const BASE=process.env.BASE||'http://127.0.0.1:8090', USU=process.env.USU||'caverna', SENHA=process.env.SENHA||'C4vern43sc4l4d4';
 const ok=(c,m)=>{if(!c){console.error('FALHOU: '+m);process.exitCode=1}else console.log('ok  '+m)};
 (async()=>{
   const b=await chromium.launch(), erros=[];
@@ -33,7 +33,7 @@ const ok=(c,m)=>{if(!c){console.error('FALHOU: '+m);process.exitCode=1}else cons
   await p.fill('[name=cpf]','11111111111');
   await p.selectOption('[name=genero]','Feminino');
   await p.click('#form-wa [type=submit]');
-  ok((await p.textContent('#m-erro')).includes('CPF'),'CPF inválido é recusado');
+  ok((await p.textContent('#m-erro')).includes('CPF'),'CPF inválido é recusado: '+await p.textContent('#m-erro'));
   await p.fill('[name=cpf]','52998224725');
   ok((await p.inputValue('[name=cpf]'))==='529.982.247-25','CPF ganha máscara');
   await p.check('[name=eq][value=com]');
@@ -97,7 +97,7 @@ const ok=(c,m)=>{if(!c){console.error('FALHOU: '+m);process.exitCode=1}else cons
   ok(r2.status()===403,'API recusa sem token CSRF');
   const r3=await p.request.post(BASE+'/api.php?a=clique',{data:{tipo:'geral',botao:'x'},headers:{Origin:'https://malicioso.com'}});
   ok(r3.status()===403,'clique de outro site é recusado');
-  for (const f of ['lib.php','schema.sql','../caverna-config.php']) { const s=(await p.request.get(BASE+'/'+f)).status(); ok(s===403||s===404,'arquivo interno bloqueado: '+f+' ('+s+')'); }
+  for (const f of ['lib.php','../caverna-dados/caverna.sqlite','dados/caverna.sqlite']) { const s=(await p.request.get(BASE+'/'+f)).status(); ok(s===403||s===404,'arquivo interno bloqueado: '+f+' ('+s+')'); }
   ok(erros.length===0,'sem erros no navegador '+erros.join(' | '));
   await b.close();
 })();

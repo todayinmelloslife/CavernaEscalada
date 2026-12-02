@@ -10,19 +10,15 @@ Site de uma página no estilo do Instagram da Caverna, com painel do administrad
 - **Dados**: cada clique guarda nome, botão, origem, aparelho e (nos planos) e-mail, nascimento, CPF, gênero e a mensagem, criptografados no banco; o painel mostra tudo e pode avisar por e-mail a cada clique. Cookies de visitante só depois de “Aceitar”.
 
 ## Publicar na Hostinger
-1. hPanel → Bancos de dados MySQL → criar banco + usuário.
-2. Publicar o ramo `deploy` (gerado pelo GitHub Actions a cada push no `main`) na pasta `public_html`.
-3. Abrir `https://cavernaescalada.com.br/install.php` uma vez: dados do banco + usuário e senha do painel.
-   A configuração fica em `../caverna-config.php` e as fotos em `../caverna-uploads/` (fora do `public_html`, não somem quando publica de novo).
-4. Painel: `https://cavernaescalada.com.br/admin/`.
+Não tem instalação nem banco para configurar. Basta colocar o conteúdo da pasta `site/` (ou o ramo `deploy`) no `public_html`.
+Os dados (cliques, produtos, ajustes) ficam num arquivo SQLite criado sozinho em `../caverna-dados/` (fora do `public_html`; se não der para gravar lá, usa `site/dados/`, bloqueado pelo `.htaccess`). As fotos ficam em `caverna-dados/fotos/`.
+Painel: link **Administrador** no topo do site → `/admin/`. Login fixo: usuário `caverna` (a senha a Duda tem; no código fica só o hash em `lib.php`).
 
-Requisitos: PHP 8.2+ com `pdo_mysql` e `gd`.
+Requisitos: PHP 8.1+ com `pdo_sqlite`, `gd` e `sodium`.
 
 ## Testar localmente
 ```
-mysqld_safe & ; criar banco `caverna` e usuário
-cp -r site /tmp/www/public_html   # a config é gravada na pasta acima de public_html
+mkdir -p /tmp/www && cp -r site /tmp/www/public_html
 php -S 127.0.0.1:8090 -t /tmp/www/public_html testes/router.php
-# abrir /install.php uma vez
-BASE=http://127.0.0.1:8090 USU=... SENHA=... node testes/e2e.js
+BASE=http://127.0.0.1:8090 node testes/e2e.js
 ```

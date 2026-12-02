@@ -22,13 +22,6 @@ $('#f-login').addEventListener('submit',async e=>{
   try{const r=await api('login',{usuario:f.usuario.value,senha:f.senha.value});csrf=r.csrf;f.senha.value='';entra()}
   catch(x){er.textContent=x.message;er.hidden=false}
 });
-$$('[data-troca]').forEach(b=>b.addEventListener('click',()=>{const c=b.dataset.troca==='cad';$('#f-login').hidden=c;$('#f-cad').hidden=!c;(c?$('#f-cad [name=nome]'):$('#f-login [name=usuario]')).focus()}));
-$('#f-cad').addEventListener('submit',async e=>{
-  e.preventDefault();const f=e.target,er=$('#cad-erro');er.hidden=true;$('#cad-ok').hidden=true;
-  if(f.senha.value!==f.senha2.value){er.textContent='As senhas não são iguais.';er.hidden=false;return}
-  try{await api('cadastro',{nome:f.nome.value,usuario:f.usuario.value,senha:f.senha.value});f.reset();$('#cad-ok').hidden=false}
-  catch(x){er.textContent=x.message;er.hidden=false}
-});
 function entra(){$('#tela-login').hidden=true;$('#app').hidden=false;abreAba(location.hash.slice(1)||'cliques')}
 
 function abreAba(n){
@@ -36,7 +29,7 @@ function abreAba(n){
   $$('.abas [data-aba]').forEach(b=>b.setAttribute('aria-selected',b.dataset.aba===n));
   $$('.aba').forEach(s=>s.hidden=s.id!=='aba-'+n);
   history.replaceState(null,'','#'+n);
-  ({cliques:carregaCliques,produtos:carregaProdutos,site:carregaSite,conta:carregaEquipe})[n]();
+  ({cliques:carregaCliques,produtos:carregaProdutos,site:carregaSite})[n]();
 }
 $('.abas').addEventListener('click',e=>{const b=e.target.closest('[data-aba]');if(b)abreAba(b.dataset.aba)});
 
@@ -169,27 +162,6 @@ fSite.addEventListener('submit',async e=>{
   try{await api('config_salvar',d);toast('Salvo! O site já está atualizado.')}catch(x){toast(x.message,1)}
 });
 
-/* ---------- Conta ---------- */
-async function carregaEquipe(){
-  let r;try{r=await api('equipe')}catch(e){return}
-  $('#equipe').hidden=!r.dono; if(!r.dono) return;
-  const dia=s=>new Date(s.replace(' ','T')+'Z').toLocaleDateString('pt-BR');
-  $('#lista-equipe').innerHTML=r.pessoas.map(p=>`<div class="pessoa"><div><b>${esc(p.nome)}</b> <span class="muted">@${esc(p.usuario)} · desde ${esc(dia(p.criado_em))}</span>${+p.dono?' <span class="tag">Dona</span>':+p.pendente?' <span class="tag aguarda">Aguardando aprovação</span>':''}</div>${+p.dono||p.id===r.eu?'':`<div class="pessoa-bts">${+p.pendente?`<button class="bt" data-aprovar="${esc(p.id)}">Aprovar</button>`:''}<button class="bt perigo" data-tirar="${esc(p.id)}" data-nome="${esc(p.nome)}">${+p.pendente?'Recusar':'Tirar acesso'}</button></div>`}</div>`).join('');
-}
-$('#lista-equipe').addEventListener('click',async e=>{
-  const ap=e.target.closest('[data-aprovar]'),tr=e.target.closest('[data-tirar]');
-  try{
-    if(ap){await api('aprovar',{id:ap.dataset.aprovar});toast('Acesso aprovado')}
-    else if(tr){if(!confirm('Tirar o acesso de '+tr.dataset.nome+'?'))return;await api('tirar',{id:tr.dataset.tirar});toast('Pronto')}
-    else return;
-    carregaEquipe();
-  }catch(x){toast(x.message,1)}
-});
-$('#f-senha').addEventListener('submit',async e=>{
-  e.preventDefault();const f=e.target;
-  if(f.nova.value!==f.nova2.value) return toast('As senhas novas não são iguais.',1);
-  try{await api('senha',{atual:f.atual.value,nova:f.nova.value});f.reset();toast('Senha trocada')}catch(x){toast(x.message,1)}
-});
 $('#sair').addEventListener('click',async()=>{try{await api('sair',{})}catch(e){}location.reload()});
 
 inicia();

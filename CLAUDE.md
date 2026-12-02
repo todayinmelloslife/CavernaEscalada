@@ -4,9 +4,9 @@ Site da Caverna Ginásio de Escalada (Curitiba) feito para a Duda. Tudo em portu
 Leia o `README.md`. Código compacto, sem comentários desnecessários.
 
 ## Arquivos
-- `site/` é o que vai para o `public_html` (PHP 8.2 + MySQL, Hostinger). O workflow publica `site/` no ramo `deploy`.
+- `site/` é o que vai para o `public_html` (PHP + SQLite, Hostinger). O ramo `deploy` tem só a pasta `site/`.
 - `site/index.php` página pública (texto do site antigo — não mudar sem pedir). `site/api.php` cliques/visitas públicos + API do painel. `site/lib.php` banco, sessão, CSRF, limites, padrões (`PADRAO`: planos, horários, WhatsApp).
-- `site/admin/index.php` + `assets/admin.js|css` painel. `site/install.php` instalador (grava `../caverna-config.php`).
+- `site/admin/index.php` + `assets/admin.js|css` painel.
 - `testes/e2e.js` teste ponta a ponta (Playwright); `testes/router.php` emula o `.htaccess` no `php -S`.
 
 ## Regras decididas
@@ -19,10 +19,7 @@ Leia o `README.md`. Código compacto, sem comentários desnecessários.
 ## Segurança
 CSP sem inline (nada de `style=""` nem `<script>` inline), todo dado com `e()`/`esc()`, POST do painel com `X-CSRF` + origem, login com limite de tentativas e Argon2id, fotos reprocessadas pelo GD.
 
-## Painel: contas
-Igual à Central da loja: a conta criada no `install.php` é a **dona** (`admins.dono=1`). Outras pessoas usam “Criar conta” na tela de entrada → ficam `pendente=1` e só entram depois que a dona aprova em Conta → Equipe (aprovar / recusar / tirar acesso). Teste: `testes/equipe.js`.
-
-## Publicação (Hostinger u437468182, cavernaescalada.com.br)
-- Banco: `u437468182_caverna` (usuário igual), host `localhost`.
-- Sem Git ligado no hPanel: publicar com zip da pasta `site/` → `hosting_files_generate-upload-url` (TUS) → `hosting_websites_deploy-static-site-archive`. Isso substitui o `public_html`; config e fotos ficam fora dele (`../caverna-config.php`, `../caverna-uploads/`).
-- O ramo `deploy` (= `git subtree split --prefix site`) serve para ligar o deploy automático pelo Git no hPanel.
+## Painel e dados
+- Login fixo, sem cadastro: `USUARIO`/`SENHA_HASH` em `lib.php` (pedido da Duda: simples). Link "Administrador" no menu.
+- Sem instalação: SQLite em `../caverna-dados/caverna.sqlite` (cria as tabelas sozinho via `SCHEMA` + `PRAGMA user_version`); chave de criptografia em `caverna-dados/sal.php`; fotos em `caverna-dados/fotos/`.
+- Publicação: zip da pasta `site/` → `hosting_files_generate-upload-url` (TUS) → `hosting_websites_deploy-static-site-archive` (conta u437468182, cavernaescalada.com.br). O ramo `deploy` = `git subtree split --prefix site`.

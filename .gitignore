@@ -4,3 +4,5 @@ site/uploads/
 caverna-uploads/
 node_modules/
 *.log
+caverna-dados/
+site/dados/
