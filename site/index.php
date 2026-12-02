@@ -34,7 +34,7 @@ $seta='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="
 <script type="application/ld+json"><?=schema()?></script>
 <link rel="preload" href="assets/fontes/montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fontes/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=2">
+<link rel="stylesheet" href="assets/site.css?v=3">
 <script src="assets/site.js?v=4" defer></script>
 </head>
 <body data-whats="<?=e($wa)?>">
@@ -86,7 +86,7 @@ $seta='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="
    <p class="sub">Você não precisa saber nada, nem ter equipamento, nem estar em forma. É assim que funciona:</p>
   </div>
   <ol class="passos">
-   <li><span class="num vermelho" aria-hidden="true">1</span><h3>Chama a gente</h3><p>Manda um oi no WhatsApp e combina o melhor dia e horário pra você vir.</p></li>
+   <li><span class="num vermelho" aria-hidden="true">1</span><h3>É só chegar</h3><p>Não precisa agendar: venha a qualquer hora dentro do nosso horário de funcionamento.</p></li>
    <li><span class="num amarelo" aria-hidden="true">2</span><h3>Vem confortável</h3><p>Use roupa que deixe você se mexer, tipo roupa de academia, e traga uma garrafinha de água.</p></li>
    <li><span class="num laranja" aria-hidden="true">3</span><h3>A gente te ensina</h3><p>A equipe explica o básico, empresta o equipamento e mostra os boulders mais fáceis pra começar.</p></li>
    <li><span class="num verde" aria-hidden="true">4</span><h3>Escala no seu ritmo</h3><p>Cada boulder tem um nível, do bem fácil ao de atleta. Você sobe até onde se sentir bem.</p></li>
@@ -132,7 +132,7 @@ $seta='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="
   <div class="texto">
    <h2 class="titulo"><span class="faixa vermelho">Nossa</span> <span class="faixa laranja">história</span></h2>
    <p>Fundada em 2002 nos fundos da Pró Mountain, em Curitiba, a Caverna cresceu com a demanda, mudou de endereço e expandiu estruturas. Virou referência nacional, com uma enorme spray wall, ambiente acolhedor e apoio a atletas, e ajudou a escrever a história da escalada paranaense e brasileira.</p>
-   <button class="pill-bt laranja" data-wa="geral" data-botao="História · Agendar uma visita">Agendar uma visita</button>
+   <button class="pill-bt laranja" data-wa="geral" data-botao="História · Quero conhecer">Quero conhecer</button>
   </div>
  </div>
 </section>

@@ -42,8 +42,8 @@ const ok=(c,m)=>{if(!c){console.error('FALHOU: '+m);process.exitCode=1}else cons
   ok(wa.includes('CPF: 529.982.247-25')&&wa.includes('Data de nascimento: 20/04/1995')&&wa.includes('Gênero: Feminino')&&wa.includes('E-mail: ana@teste.com'),'dados do formulário vão na mensagem');
 
   await p.goto(BASE+'/');
-  await p.click('[data-plano="Mini Curso"]');
-  ok(await p.isHidden('#m-eq'),'mini curso não tem opção de equipamento');
+  ok(!(await p.content()).includes('Mini Curso'),'mini curso saiu do site');
+  await p.click('[data-plano="Diária"]');
   await p.keyboard.press('Escape');
   ok(await p.isHidden('#modal'),'Esc fecha o modal');
   await p.waitForTimeout(400);

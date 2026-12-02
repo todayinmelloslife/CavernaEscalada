@@ -15,21 +15,21 @@ const PADRAO=[
   ['id'=>'diaria','nome'=>'Diária','desc'=>'Um dia de acesso pra conhecer a parede.','preco'=>'55','obs'=>'sem equipamento','precoEq'=>'68','destaque'=>false],
   ['id'=>'5diarias','nome'=>'5 Diárias','desc'=>'Pra quem escala de vez em quando.','preco'=>'265','obs'=>'sem equipamento','precoEq'=>'320','destaque'=>false],
   ['id'=>'mensal','nome'=>'Mensal','desc'=>'Treino livre o mês todo.','preco'=>'255','obs'=>'por mês, sem equipamento','precoEq'=>'285','destaque'=>true],
-  ['id'=>'trimestral','nome'=>'Trimestral','desc'=>'Três meses pra evoluir de verdade.','preco'=>'736','obs'=>'sem equipamento','precoEq'=>'812','destaque'=>false],
-  ['id'=>'minicurso','nome'=>'Mini Curso','desc'=>'O básico com orientação da equipe.','preco'=>'120','obs'=>'sem equipamento','precoEq'=>'','destaque'=>false]],
+  ['id'=>'trimestral','nome'=>'Trimestral','desc'=>'Três meses pra evoluir de verdade.','preco'=>'736','obs'=>'sem equipamento','precoEq'=>'812','destaque'=>false]],
  'capa'=>'',
 ];
 
 const SITE='https://cavernaescalada.com.br';
 const FAQ=[
  ['Nunca escalei. Posso ir?','Pode, e é pra você! A maioria das pessoas chega na Caverna sem nunca ter escalado. A equipe explica o básico, empresta o equipamento e indica os boulders mais fáceis pra começar.'],
+ ['Preciso agendar?','Não. É só chegar a qualquer hora dentro do horário de funcionamento: seg e sex 9h30–17h, ter a qui 9h30–20h e sáb 10h–12h.'],
  ['O que é boulder?','É a escalada em paredes mais baixas, sem corda e sem cadeirinha. Embaixo tem colchões grossos que amortecem as quedas. Cada caminho na parede tem um nível de dificuldade, do bem fácil ao de atleta.'],
  ['Preciso ter equipamento?','Não. Na hora de escolher o plano, é só pedir a opção com equipamento que a gente empresta.'],
  ['Que roupa eu uso?','Roupa confortável que deixe você se mexer, tipo roupa de academia. Traga também uma garrafinha de água.'],
  ['Preciso estar em forma?','Não. Os boulders têm níveis diferentes e você escala no seu ritmo. A força e a técnica vêm com o tempo, e é aí que fica viciante.'],
  ['É seguro?','Sim. No boulder você escala baixo, com colchões grossos no chão, e a equipe orienta como subir, descer e cair do jeito certo. Segurança é um dos nossos valores.'],
  ['Crianças podem escalar?','Fala com a gente pelo WhatsApp que a gente explica a idade mínima e os melhores horários para os pequenos.'],
- ['Quanto custa e como pago?','A diária custa a partir de R$ 55 e tem pacotes, plano mensal, trimestral e mini curso. Veja todos os valores na seção Planos e feche pelo WhatsApp.'],
+ ['Quanto custa e como pago?','A diária custa a partir de R$ 55 e tem pacote de 5 diárias, plano mensal e trimestral. Veja todos os valores na seção Planos e feche pelo WhatsApp.'],
  ['Onde fica a Caverna?','Na R. Tibagi, 674, no Centro de Curitiba (PR).'],
 ];
 
