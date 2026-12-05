@@ -11,7 +11,7 @@ const PADRAO=[
  'endereco'=>'R. Tibagi, 674',
  'bairro'=>'Centro · Curitiba, PR',
  'mapa'=>'https://maps.google.com/?q=Rua+Tibagi+674+Curitiba',
- 'horarios'=>[['d'=>'Segunda','h'=>'9h30 às 17h'],['d'=>'Terça a quinta','h'=>'9h30 às 20h'],['d'=>'Sexta','h'=>'9h30 às 17h'],['d'=>'Sábado','h'=>'10h às 12h'],['d'=>'Domingo','h'=>'Fechado']],
+ 'horarios'=>[['d'=>'Segunda a sexta','h'=>'9h30 às 21h30'],['d'=>'Sábado','h'=>'10h às 18h'],['d'=>'Domingo','h'=>'13h às 18h']],
  'planos'=>[
   ['id'=>'diaria','nome'=>'Diária','desc'=>'Um dia de acesso pra conhecer a parede.','preco'=>'55','obs'=>'sem equipamento','precoEq'=>'68','destaque'=>false],
   ['id'=>'5diarias','nome'=>'5 Diárias','desc'=>'Pra quem escala de vez em quando.','preco'=>'265','obs'=>'sem equipamento','precoEq'=>'320','destaque'=>false],
@@ -23,7 +23,7 @@ const PADRAO=[
 const SITE='https://cavernaescalada.com.br';
 const FAQ=[
  ['Nunca escalei. Posso ir?','Pode, e é pra você! A maioria das pessoas chega na Caverna sem nunca ter escalado. A equipe explica o básico, empresta o equipamento e indica os boulders mais fáceis pra começar.'],
- ['Preciso agendar?','Não. É só chegar a qualquer hora dentro do horário de funcionamento: seg e sex 9h30–17h, ter a qui 9h30–20h e sáb 10h–12h.'],
+ ['Preciso agendar?','Não. É só chegar a qualquer hora dentro do horário de funcionamento: segunda a sexta das 9h30 às 21h30, sábado das 10h às 18h e domingo das 13h às 18h.'],
  ['O que é boulder?','É a escalada em paredes mais baixas, sem corda e sem cadeirinha. Embaixo tem colchões grossos que amortecem as quedas. Cada caminho na parede tem um nível de dificuldade, do bem fácil ao de atleta.'],
  ['Preciso ter equipamento?','Não. Na hora de escolher o plano, é só pedir a opção com equipamento que a gente empresta.'],
  ['Que roupa eu uso?','Roupa confortável que deixe você se mexer, tipo roupa de academia. Traga também uma garrafinha de água.'],
