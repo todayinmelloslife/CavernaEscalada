@@ -33,7 +33,7 @@ $seta='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="
 <script type="application/ld+json"><?=schema()?></script>
 <link rel="preload" href="assets/fontes/montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fontes/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/site.css?v=4">
 <script src="assets/site.js?v=5" defer></script>
 </head>
 <body data-whats="<?=e($wa)?>">
@@ -55,6 +55,17 @@ $seta='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="
  <?php if ($capa): ?><img class="hero-foto" src="api.php?a=foto&amp;id=<?=e($capa)?>" alt=""><?php else: ?><div class="hero-foto hero-falsa" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><?php endif ?>
  <div class="hero-sombra" aria-hidden="true"></div>
  <div class="wrap hero-in">
+  <?php if (fimano_ativo()): ?>
+  <aside class="fimano" aria-label="Horários de fim de ano">
+   <div class="fa-cab">
+    <span class="fa-relogio" aria-hidden="true"><span>⏰</span><i>🎅</i></span>
+    <h2 class="fa-tit"><span class="faixa vermelho">Horários</span><span class="faixa laranja">fim de ano<span class="fa-de">de</span></span></h2>
+   </div>
+   <div class="fa-dias">
+    <?php foreach (FIMANO as $col): ?><ul><?php foreach ($col as $d): ?><li<?=$d[1]==='Fechado'?' class="fechado"':''?>><b><?=e($d[0])?><?=$d[1]==='Fechado'?':':''?></b> <?=e($d[1])?></li><?php endforeach ?></ul><?php endforeach ?>
+   </div>
+  </aside>
+  <?php endif ?>
   <div class="hero-txt">
    <h1 class="h1-visual"><span class="h-num">Mais de 20 anos</span>
     <span class="faixa vermelho">impulsionando</span>
