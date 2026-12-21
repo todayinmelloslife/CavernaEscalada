@@ -60,6 +60,21 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hero-falsa i:nth-child(7){width:340px;height:50px;background:var(--roxo2);top:20%;right:-6%;border-radius:8px;transform:skewY(5deg);filter:blur(10px);opacity:.6}
 .hero-sombra{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,9,11,.35) 0%,rgba(10,9,11,.7) 38%,var(--preto) 88%)}
 .hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,360px);gap:clamp(32px,5vw,64px);align-items:center;padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(56px,7vw,96px)}
+.fimano{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center;padding:clamp(18px,2.4vw,26px) clamp(18px,3vw,34px);border:2px solid rgba(244,244,239,.85);border-radius:30px;background:linear-gradient(120deg,rgba(10,9,11,.86),rgba(10,9,11,.7));margin-bottom:clamp(8px,2vw,20px)}
+.fa-cab{display:flex;align-items:center;gap:16px}
+.fa-relogio{position:relative;flex:none;width:clamp(56px,6vw,72px);height:clamp(56px,6vw,72px);border-radius:50%;background:#fff;border:5px solid var(--laranja);display:grid;place-items:center;font-size:clamp(28px,3vw,36px);line-height:1}
+.fa-relogio i{position:absolute;top:-18px;right:-14px;font-size:26px;font-style:normal;transform:rotate(14deg)}
+.fa-tit{margin:0;font-size:clamp(24px,3vw,38px);line-height:1;display:flex;flex-direction:column;align-items:flex-start}
+.fa-tit .faixa.laranja{position:relative;transform:rotate(-2deg) translateX(.35em)}
+.fa-de{position:absolute;top:-.7em;right:-.8em;width:1.7em;height:1.7em;border-radius:50%;background:#e23b2f;color:#fff;display:grid;place-items:center;font:900 .5em/1 var(--disp);text-transform:uppercase}
+.fa-dias{display:grid;grid-template-columns:auto auto;justify-content:center}
+.fa-dias ul{list-style:none;margin:0;padding:2px 0;display:flex;flex-direction:column;gap:10px}
+.fa-dias ul:first-child{text-align:right;padding-right:clamp(14px,2.4vw,28px);border-right:2px solid var(--branco)}
+.fa-dias ul:last-child{padding-left:clamp(14px,2.4vw,28px)}
+.fa-dias li{font-size:clamp(14px,1.4vw,17px);line-height:1.3;color:#e9e5ec}
+.fa-dias li b{display:block;font-weight:900;color:#fff;font-size:1.05em}
+.fa-dias li.fechado{font-weight:900;text-transform:uppercase;color:#fff}
+.fa-dias li.fechado b{display:inline}
 .hero-txt{container-type:inline-size;display:flex;flex-direction:column;gap:22px;align-items:flex-start;min-width:0}
 .h1-visual{margin:0;font-size:clamp(30px,5vw,80px);font-size:min(80px,8.2cqi);line-height:1;display:flex;flex-direction:column;align-items:flex-start}
 .lead{margin:0;max-width:560px;font-size:17px;color:#e2dde5}
@@ -204,6 +219,8 @@ legend{font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:upperc
  .duas,.cards,.boulder,.passeio,.faq-wrap{grid-template-columns:minmax(0,1fr)}
  .faq-wrap .cab{position:static}
  .hero-in{grid-template-columns:minmax(0,1fr)}
+ .fimano{grid-template-columns:minmax(0,1fr)}
+ .fa-cab{justify-content:center}
  .hero-lado{align-items:stretch}
  .selo{align-self:center;width:96px}
  .h1-visual{font-size:min(56px,9.4cqi)}

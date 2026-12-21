@@ -21,6 +21,12 @@ const PADRAO=[
 ];
 
 const SITE='https://cavernaescalada.com.br';
+const FIMANO_ATE='2027-01-05';
+const FIMANO=[
+ [['24/12','10:00 às 18:00','2026-12-24','10:00','18:00'],['25/12','Fechado','2026-12-25','',''],['26/12 – 30/12','10:00 às 20:00','2026-12-26','10:00','20:00','2026-12-30']],
+ [['31/12','10:00 às 18:00','2026-12-31','10:00','18:00'],['01/01','Fechado','2027-01-01','',''],['02/01 – 05/01','10:00 às 20:00','2027-01-02','10:00','20:00','2027-01-05']],
+];
+function fimano_ativo(): bool { return (new DateTime('now',new DateTimeZone('America/Sao_Paulo')))->format('Y-m-d')<=FIMANO_ATE; }
 const FAQ=[
  ['Nunca escalei. Posso ir?','Pode, e é pra você! A maioria das pessoas chega na Caverna sem nunca ter escalado. A equipe explica o básico, empresta o equipamento e indica os boulders mais fáceis pra começar.'],
  ['Preciso agendar?','Não. É só chegar a qualquer hora dentro do horário de funcionamento: segunda a sexta das 9h30 às 21h30, sábado das 10h às 18h e domingo das 13h às 18h.'],
@@ -161,6 +167,7 @@ function schema(): string {
      'address'=>['@type'=>'PostalAddress','streetAddress'=>ajuste('endereco'),'addressLocality'=>'Curitiba','addressRegion'=>'PR','postalCode'=>'80060-110','addressCountry'=>'BR'],
      'areaServed'=>'Curitiba','sameAs'=>array_values(array_filter([ajuste('instagram')])),
      'openingHoursSpecification'=>horas_schema(ajuste('horarios')),
+     'specialOpeningHoursSpecification'=>array_map(fn($x)=>['@type'=>'OpeningHoursSpecification','validFrom'=>$x[2],'validThrough'=>$x[5]??$x[2],'opens'=>$x[3]?:'00:00','closes'=>$x[4]?:'00:00'],array_merge(...FIMANO)),
      'keywords'=>'ginásio de escalada Curitiba, boulder Curitiba, escalada indoor, escalada para iniciantes, passeio diferente Curitiba'],
     ['@type'=>'FAQPage','mainEntity'=>array_map(fn($f)=>['@type'=>'Question','name'=>$f[0],'acceptedAnswer'=>['@type'=>'Answer','text'=>$f[1]]],FAQ)],
   ]];
