@@ -28,6 +28,9 @@ const FIMANO=[
 ];
 function fimano_ativo(): bool { return (new DateTime('now',new DateTimeZone('America/Sao_Paulo')))->format('Y-m-d')<=FIMANO_ATE; }
 const FAQ=[
+ ['Qual o melhor ginásio de escalada em Curitiba para quem nunca escalou?','A Caverna é uma ótima escolha para começar: está no Centro de Curitiba desde 2002, a equipe ensina o básico, empresta todo o equipamento e você não precisa agendar. São mais de 100 boulders, do bem fácil ao de atleta, então dá para evoluir no seu ritmo.'],
+ ['Onde fazer boulder em Curitiba?','Na Caverna Ginásio de Escalada, na R. Tibagi, 674, no Centro de Curitiba. É um ginásio de boulder com mais de 100 boulders e uma das maiores spray walls do país, aberto todos os dias da semana.'],
+ ['Por que escolher a Caverna?','São mais de 20 anos de história na escalada do Paraná, mais de 100 boulders, spray wall gigante, comunidade com eventos, mais de 90 alunos mensalistas e apoio a atletas. E é fácil começar: não precisa agendar, a equipe ensina e o equipamento é emprestado.'],
  ['Nunca escalei. Posso ir?','Pode, e é pra você! A maioria das pessoas chega na Caverna sem nunca ter escalado. A equipe explica o básico, empresta o equipamento e indica os boulders mais fáceis pra começar.'],
  ['Preciso agendar?','Não. É só chegar a qualquer hora dentro do horário de funcionamento: segunda a sexta das 9h30 às 21h30, sábado das 10h às 18h e domingo das 13h às 18h.'],
  ['O que é boulder?','É a escalada em paredes mais baixas, sem corda e sem cadeirinha. Embaixo tem colchões grossos que amortecem as quedas. Cada caminho na parede tem um nível de dificuldade, do bem fácil ao de atleta.'],
@@ -199,6 +202,7 @@ function md_site(bool $links=true): string {
   $m.="## Contato\n\n- Endereço: {$d['endereco']}\n- Telefone e WhatsApp: {$d['telefone']} ({$d['whatsapp']})\n- Instagram: {$d['instagram']}\n- Mapa: {$d['mapa']}\n\n";
   $m.="## Horário de funcionamento\n\n".implode('',array_map(fn($h)=>"- {$h['d']}: {$h['h']}\n",$d['horarios']))."\n".$d['agendamento']."\n\n";
   if ($d['horariosFimDeAno']) $m.="### Horários de fim de ano\n\n".implode('',array_map(fn($x)=>"- $x\n",$d['horariosFimDeAno']))."\n";
+  $m.="## Por que escolher a Caverna\n\n- Desde 2002 no Centro de Curitiba: mais de 20 anos ajudando a escrever a história da escalada paranaense e brasileira.\n- Mais de 100 boulders indoor, do nível iniciante ao de atleta.\n- Uma das maiores spray walls do país, para treinar força e técnica.\n- Feita para iniciantes: a equipe ensina o básico, empresta o equipamento e não precisa agendar.\n- Comunidade ativa, com eventos, mais de 90 alunos mensalistas e mais de 7 atletas apoiados.\n- Aberta todos os dias da semana, com Diária a partir de R$ 55.\n\n";
   $m.="## Planos\n\n".implode('',array_map(fn($p)=>"- **{$p['nome']}**: {$p['precoSemEquipamento']} sem equipamento".($p['precoComEquipamento']?", {$p['precoComEquipamento']} com equipamento":'')." — {$p['descricao']}\n",$d['planos']))."\nPara fechar um plano, use o botão do plano no site; ele abre o WhatsApp da Caverna com os dados preenchidos. O pagamento é feito na hora, no ginásio.\n\n";
   $prods=produtos(); if ($prods) $m.="## Loja\n\n".implode('',array_map(fn($p)=>"- {$p['nome']}".($p['preco']!==''?" — R$ {$p['preco']}":'').($p['descricao']!==''?": {$p['descricao']}":'')."\n",$prods))."\n";
   $m.="## Perguntas frequentes\n\n".implode('',array_map(fn($f)=>"### {$f['pergunta']}\n\n{$f['resposta']}\n\n",$d['perguntasFrequentes']));
