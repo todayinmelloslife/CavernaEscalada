@@ -98,4 +98,19 @@ form.addEventListener('submit',e=>{
   setTimeout(()=>{location.href=url},120);
 });
 function erro(t,campo){erroEl.textContent=t;f(campo).focus()}
+
+const mc=navigator.modelContext, dEl=$('#dados-agente');
+if(mc&&typeof mc.registerTool==='function'&&dEl){
+  let D={};try{D=JSON.parse(dEl.textContent)}catch(e){}
+  const res=t=>({content:[{type:'text',text:typeof t==='string'?t:JSON.stringify(t,null,1)}]});
+  const nomes=(D.planos||[]).map(p=>p.nome);
+  const tools=[
+    {name:'caverna_informacoes',description:'Informações da Caverna Ginásio de Escalada (Curitiba): endereço, telefone, WhatsApp, horários, planos com preços e perguntas frequentes.',inputSchema:{type:'object',properties:{}},execute:async()=>res(D)},
+    {name:'caverna_planos',description:'Lista os planos da Caverna (diária, pacotes, mensal, trimestral) com preço sem e com equipamento emprestado.',inputSchema:{type:'object',properties:{}},execute:async()=>res(D.planos||[])},
+    {name:'caverna_horarios',description:'Horário de funcionamento da Caverna, incluindo horários especiais de fim de ano quando houver. Não precisa agendar.',inputSchema:{type:'object',properties:{}},execute:async()=>res({horarios:D.horarios,fimDeAno:D.horariosFimDeAno,agendamento:D.agendamento})},
+    {name:'caverna_abrir_whatsapp',description:'Abre na página o formulário para falar com a Caverna no WhatsApp. Sem plano, abre o contato geral; com plano, abre o formulário de fechar aquele plano. A pessoa preenche e confirma o envio.',inputSchema:{type:'object',properties:{plano:{type:'string',enum:nomes,description:'Nome do plano (opcional).'}}},
+      execute:async(a={})=>{const b=a.plano?[...document.querySelectorAll('[data-wa="plano"]')].find(x=>x.dataset.plano===a.plano):document.querySelector('.hero [data-wa="geral"]');if(!b)return res('Plano não encontrado. Planos: '+nomes.join(', '));abre(b);return res('Formulário aberto. A pessoa precisa colocar o nome'+(a.plano?' e os dados do plano':'')+' e tocar em "Abrir o WhatsApp".')}}
+  ];
+  for(const t of tools){try{mc.registerTool(t)}catch(e){}}
+}
 })();

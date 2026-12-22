@@ -2,7 +2,8 @@
 declare(strict_types=1);
 require __DIR__.'/lib.php';
 cabecalhos(CSP);
-header('Cache-Control: no-cache');
+header('Cache-Control: no-cache'); header('Vary: Accept');
+if (preg_match('#text/(markdown|x-markdown)#i',$_SERVER['HTTP_ACCEPT']??'')) { header('Content-Type: text/markdown; charset=utf-8'); echo md_site(); exit; }
 $wa=ajuste('whatsapp'); $ig=ajuste('instagram'); $planos=ajuste('planos'); $hor=ajuste('horarios'); $capa=ajuste('capa'); $prods=produtos();
 $fone=preg_replace('/^55(\d{2})(\d{4,5})(\d{4})$/','($1) $2-$3',$wa);
 $seta='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>';
@@ -31,10 +32,12 @@ $seta='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="
 <link rel="icon" href="assets/logo.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/logo.png">
 <script type="application/ld+json"><?=schema()?></script>
+<script type="application/json" id="dados-agente"><?=json_encode(dados_agente(),JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_HEX_TAG|JSON_HEX_AMP)?></script>
+<link rel="alternate" type="text/markdown" href="/llms.txt" title="Resumo em Markdown">
 <link rel="preload" href="assets/fontes/montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fontes/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=4">
-<script src="assets/site.js?v=5" defer></script>
+<link rel="stylesheet" href="assets/site.css?v=5">
+<script src="assets/site.js?v=6" defer></script>
 </head>
 <body data-whats="<?=e($wa)?>">
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -44,7 +47,7 @@ $seta='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="
   <a href="#home" class="marca"><img class="logo" src="assets/logo.svg" alt="Caverna Ginásio de Escalada" width="52" height="52"><span class="marca-t">Caverna</span></a>
   <button class="menu-bt" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span><span></span></button>
   <nav id="menu" aria-label="Principal">
-   <a href="#primeira-vez">Primeira vez</a><a href="#porque">A Caverna</a><a href="#planos">Planos</a><?php if ($prods): ?><a href="#produtos">Loja</a><?php endif ?><a href="#duvidas">Dúvidas</a><a href="#local">Contato</a><a href="admin/" class="adm">Administrador</a>
+   <a href="#primeira-vez">Primeira vez</a><a href="sobre/">A Caverna</a><a href="#planos">Planos</a><?php if ($prods): ?><a href="#produtos">Loja</a><?php endif ?><a href="#duvidas">Dúvidas</a><a href="#local">Contato</a><a href="admin/" class="adm">Administrador</a>
    <button class="pill-bt laranja" data-wa="geral" data-botao="Topo · Fale com a gente">Fale com a gente</button>
   </nav>
  </div>
@@ -59,7 +62,7 @@ $seta='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="
   <aside class="fimano" aria-label="Horários de fim de ano">
    <div class="fa-cab">
     <span class="fa-relogio" aria-hidden="true"><span>⏰</span><i>🎅</i></span>
-    <h2 class="fa-tit"><span class="faixa vermelho">Horários</span><span class="faixa laranja">fim de ano<span class="fa-de">de</span></span></h2>
+    <p class="fa-tit"><span class="faixa vermelho">Horários</span><span class="faixa laranja">fim de ano<span class="fa-de">de</span></span></p>
    </div>
    <div class="fa-dias">
     <?php foreach (FIMANO as $col): ?><ul><?php foreach ($col as $d): ?><li<?=$d[1]==='Fechado'?' class="fechado"':''?>><b><?=e($d[0])?><?=$d[1]==='Fechado'?':':''?></b> <?=e($d[1])?></li><?php endforeach ?></ul><?php endforeach ?>
@@ -251,6 +254,7 @@ $seta='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="
     <p class="olho escuro">Onde estamos</p>
     <h2 class="end"><?=e(ajuste('endereco'))?></h2>
     <p class="bairro"><?=e(ajuste('bairro'))?></p>
+    <p class="tel"><a href="tel:<?=e(tel_e164())?>"><?=e(tel_br())?></a></p>
     <?php if ($hor): ?><ul class="horarios" aria-label="Horários"><?php foreach ($hor as $h): ?><li><b><?=e($h['d'])?></b> <?=e($h['h'])?></li><?php endforeach ?></ul><?php endif ?>
    </div>
    <div class="bts">
@@ -266,8 +270,9 @@ $seta='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="
  <div class="wrap rodape-in">
   <span class="marca"><img class="logo" src="assets/logo.svg" alt="" width="40" height="40"><span class="marca-t">Caverna</span></span>
   <nav aria-label="Rodapé">
-   <a href="#primeira-vez">Primeira vez</a><a href="#nossahistoria">História</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a><a href="<?=e($ig)?>" target="_blank" rel="noopener">Instagram</a>
-   <button class="link-bt" data-wa="geral" data-botao="Rodapé · Telefone"><?=e($fone)?></button>
+   <a href="sobre/">Sobre</a><a href="contato/">Contato</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a><a href="termos/">Termos e privacidade</a><a href="<?=e($ig)?>" target="_blank" rel="noopener me">Instagram</a>
+   <a href="tel:<?=e(tel_e164())?>"><?=e($fone)?></a>
+   <button class="link-bt" data-wa="geral" data-botao="Rodapé · WhatsApp">WhatsApp</button>
   </nav>
   <span class="npw">Powered by NPW</span>
  </div>
@@ -275,7 +280,7 @@ $seta='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="
 
 <div class="modal" id="modal" hidden>
  <div class="modal-fundo" data-fechar></div>
- <form class="modal-caixa" id="form-wa" role="dialog" aria-modal="true" aria-labelledby="m-tit" novalidate>
+ <form class="modal-caixa" id="form-wa" toolname="falar_com_a_caverna" tooldescription="Abre o WhatsApp da Caverna Ginásio de Escalada com uma mensagem pronta. A pessoa informa o nome (e, para fechar um plano, nascimento, e-mail, CPF e gênero) e confirma o envio no WhatsApp." role="dialog" aria-modal="true" aria-labelledby="m-tit" novalidate>
   <button type="button" class="fechar" data-fechar aria-label="Fechar">×</button>
   <img class="modal-logo" src="assets/logo.svg" alt="" width="56" height="56">
   <h2 id="m-tit"><span class="faixa vermelho">Fala com</span> <span class="faixa laranja">a Caverna</span></h2>

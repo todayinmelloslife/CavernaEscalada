@@ -1,7 +1,7 @@
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 Disallow: /admin/
 Disallow: /api.php
-Disallow: /install.php
 
 Sitemap: https://cavernaescalada.com.br/sitemap.xml
