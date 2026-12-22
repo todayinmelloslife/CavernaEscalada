@@ -22,6 +22,7 @@ CSP sem inline (nada de `style=""` nem `<script>` inline), todo dado com `e()`/`
 ## Painel e dados
 - Login fixo, sem cadastro: `USUARIO`/`SENHA_HASH` em `lib.php` (pedido da Duda: simples). Link "Administrador" no menu.
 - Sem instalação: SQLite em `../caverna-dados/caverna.sqlite` (cria as tabelas sozinho via `SCHEMA` + `PRAGMA user_version`); chave de criptografia em `caverna-dados/sal.php`; fotos em `caverna-dados/fotos/`.
+- **Git do hPanel puxa o ramo `claude/focused-rubin-hbmg6t` (deploy automático a cada push).** O `main` também funciona na raiz graças ao `.htaccess` da raiz (manda tudo para `site/`, bloqueia testes/docs/dados). Ao publicar, atualize `main`, `deploy` e `claude/focused-rubin-hbmg6t`.
 - Publicação: zip da pasta `site/` → `hosting_files_generate-upload-url` (TUS) → `hosting_websites_deploy-static-site-archive` (conta u437468182, cavernaescalada.com.br). O ramo `deploy` = `git subtree split --prefix site`.
 
 ## Agentes de IA
