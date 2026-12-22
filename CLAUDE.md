@@ -23,3 +23,10 @@ CSP sem inline (nada de `style=""` nem `<script>` inline), todo dado com `e()`/`
 - Login fixo, sem cadastro: `USUARIO`/`SENHA_HASH` em `lib.php` (pedido da Duda: simples). Link "Administrador" no menu.
 - Sem instalação: SQLite em `../caverna-dados/caverna.sqlite` (cria as tabelas sozinho via `SCHEMA` + `PRAGMA user_version`); chave de criptografia em `caverna-dados/sal.php`; fotos em `caverna-dados/fotos/`.
 - Publicação: zip da pasta `site/` → `hosting_files_generate-upload-url` (TUS) → `hosting_websites_deploy-static-site-archive` (conta u437468182, cavernaescalada.com.br). O ramo `deploy` = `git subtree split --prefix site`.
+
+## Agentes de IA
+- JSON-LD em `lib.php` (`schema()`): Organization, LocalBusiness/ExerciseGym, WebSite, WebPage, FAQPage, OfferCatalog com os planos; `sameAs` = Instagram + Wellhub (`mesmo_que()`).
+- Páginas `sobre/`, `contato/`, `termos/` (usam `pagina.php`). Telefone com `tel:`.
+- `index.php` responde Markdown quando `Accept: text/markdown` (`md_site()`); `/llms.txt` → `llms.php`.
+- WebMCP em `assets/site.js` (`navigator.modelContext.registerTool`) + `toolname` no formulário. Servidor MCP só leitura em `/mcp` (`mcp.php`, JSON-RPC Streamable HTTP) e cartão em `.well-known/mcp/server-card.json`.
+- `robots.txt` com `Content-Signal: search=yes, ai-input=yes, ai-train=no`; `sitemap.xml` com `lastmod` (atualizar a data quando mudar conteúdo).

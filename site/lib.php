@@ -158,18 +158,50 @@ function horas_schema(array $hs): array {
   }
   return $o;
 }
+const WELLHUB='https://wellhub.com/pt-br/search/partners/caverna-ginasio-de-escalada-centro/';
+function tel_e164(): string { return '+'.preg_replace('/\D/','',(string)ajuste('whatsapp')); }
+function tel_br(): string { return preg_replace('/^55(\d{2})(\d{4,5})(\d{4})$/','($1) $2-$3',(string)ajuste('whatsapp')); }
+function mesmo_que(): array { return array_values(array_filter([ajuste('instagram'),WELLHUB])); }
 function schema(): string {
-  $wa=ajuste('whatsapp'); $tel='+'.preg_replace('/^(\d{2})(\d{2})(\d+)$/','$1-$2-$3',$wa);
+  $tel=tel_e164(); $wa='https://wa.me/'.preg_replace('/\D/','',(string)ajuste('whatsapp'));
+  $end=['@type'=>'PostalAddress','streetAddress'=>ajuste('endereco'),'addressLocality'=>'Curitiba','addressRegion'=>'PR','postalCode'=>'80060-110','addressCountry'=>'BR'];
+  $ofertas=array_map(fn($p)=>['@type'=>'Offer','name'=>'Plano '.$p['nome'].($p['precoEq']!==''?' (sem equipamento)':''),'description'=>$p['desc'],'price'=>$p['preco'],'priceCurrency'=>'BRL','url'=>SITE.'/#planos','availability'=>'https://schema.org/InStock'],ajuste('planos'));
+  foreach (ajuste('planos') as $p) if ($p['precoEq']!=='') $ofertas[]=['@type'=>'Offer','name'=>'Plano '.$p['nome'].' (com equipamento)','price'=>$p['precoEq'],'priceCurrency'=>'BRL','url'=>SITE.'/#planos','availability'=>'https://schema.org/InStock'];
   $g=['@context'=>'https://schema.org','@graph'=>[
-    ['@type'=>['ExerciseGym','SportsActivityLocation'],'@id'=>SITE.'/#caverna','name'=>'Caverna Ginásio de Escalada','alternateName'=>'Caverna Escalada',
-     'description'=>'Ginásio de escalada e boulder no Centro de Curitiba desde 2002. Aulas e equipamento para iniciantes, spray wall, planos diária, mensal e trimestral.',
-     'url'=>SITE.'/','logo'=>SITE.'/assets/logo.png','image'=>SITE.'/assets/og.jpg','telephone'=>$tel,'priceRange'=>'R$ 55 – R$ 812','foundingDate'=>'2002',
-     'address'=>['@type'=>'PostalAddress','streetAddress'=>ajuste('endereco'),'addressLocality'=>'Curitiba','addressRegion'=>'PR','postalCode'=>'80060-110','addressCountry'=>'BR'],
-     'areaServed'=>'Curitiba','sameAs'=>array_values(array_filter([ajuste('instagram')])),
+    ['@type'=>'Organization','@id'=>SITE.'/#organizacao','name'=>'Caverna Ginásio de Escalada','alternateName'=>'Caverna Escalada','url'=>SITE.'/','foundingDate'=>'2002',
+     'logo'=>['@type'=>'ImageObject','url'=>SITE.'/assets/logo.png','width'=>192,'height'=>192],'image'=>SITE.'/assets/og.jpg','telephone'=>$tel,'address'=>$end,'sameAs'=>mesmo_que(),
+     'contactPoint'=>[['@type'=>'ContactPoint','telephone'=>$tel,'contactType'=>'customer service','areaServed'=>'BR','availableLanguage'=>['Portuguese'],'url'=>$wa]]],
+    ['@type'=>['LocalBusiness','ExerciseGym','SportsActivityLocation'],'@id'=>SITE.'/#caverna','name'=>'Caverna Ginásio de Escalada','alternateName'=>'Caverna Escalada',
+     'description'=>'Ginásio de escalada e boulder no Centro de Curitiba desde 2002. Equipamento e orientação para iniciantes, sem precisar agendar, spray wall e planos diária, 5 diárias, mensal e trimestral.',
+     'url'=>SITE.'/','logo'=>SITE.'/assets/logo.png','image'=>SITE.'/assets/og.jpg','telephone'=>$tel,'priceRange'=>'R$ 55 – R$ 812','currenciesAccepted'=>'BRL','foundingDate'=>'2002',
+     'address'=>$end,'hasMap'=>ajuste('mapa'),'areaServed'=>['@type'=>'City','name'=>'Curitiba'],'sameAs'=>mesmo_que(),'parentOrganization'=>['@id'=>SITE.'/#organizacao'],
+     'contactPoint'=>['@type'=>'ContactPoint','telephone'=>$tel,'contactType'=>'customer service','url'=>$wa],
      'openingHoursSpecification'=>horas_schema(ajuste('horarios')),
      'specialOpeningHoursSpecification'=>array_map(fn($x)=>['@type'=>'OpeningHoursSpecification','validFrom'=>$x[2],'validThrough'=>$x[5]??$x[2],'opens'=>$x[3]?:'00:00','closes'=>$x[4]?:'00:00'],array_merge(...FIMANO)),
+     'hasOfferCatalog'=>['@type'=>'OfferCatalog','name'=>'Planos da Caverna','itemListElement'=>$ofertas],
      'keywords'=>'ginásio de escalada Curitiba, boulder Curitiba, escalada indoor, escalada para iniciantes, passeio diferente Curitiba'],
-    ['@type'=>'FAQPage','mainEntity'=>array_map(fn($f)=>['@type'=>'Question','name'=>$f[0],'acceptedAnswer'=>['@type'=>'Answer','text'=>$f[1]]],FAQ)],
+    ['@type'=>'WebSite','@id'=>SITE.'/#site','url'=>SITE.'/','name'=>'Caverna Ginásio de Escalada','inLanguage'=>'pt-BR','publisher'=>['@id'=>SITE.'/#organizacao']],
+    ['@type'=>'WebPage','@id'=>SITE.'/#pagina','url'=>SITE.'/','name'=>'Caverna Ginásio de Escalada | Boulder no Centro de Curitiba','inLanguage'=>'pt-BR','isPartOf'=>['@id'=>SITE.'/#site'],'about'=>['@id'=>SITE.'/#caverna'],'primaryImageOfPage'=>SITE.'/assets/og.jpg'],
+    ['@type'=>'FAQPage','@id'=>SITE.'/#duvidas','mainEntity'=>array_map(fn($f)=>['@type'=>'Question','name'=>$f[0],'acceptedAnswer'=>['@type'=>'Answer','text'=>$f[1]]],FAQ)],
   ]];
   return json_encode($g,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_HEX_TAG|JSON_HEX_AMP);
+}
+function dados_agente(): array {
+  return ['nome'=>'Caverna Ginásio de Escalada','site'=>SITE.'/','endereco'=>ajuste('endereco').' · '.ajuste('bairro'),'mapa'=>ajuste('mapa'),'telefone'=>tel_br(),'whatsapp'=>'https://wa.me/'.preg_replace('/\D/','',(string)ajuste('whatsapp')),
+    'instagram'=>ajuste('instagram'),'agendamento'=>'Não precisa agendar: é só chegar no horário de funcionamento.','horarios'=>ajuste('horarios'),
+    'horariosFimDeAno'=>fimano_ativo()?array_map(fn($x)=>$x[0].': '.$x[1],array_merge(...FIMANO)):[],
+    'planos'=>array_map(fn($p)=>['nome'=>$p['nome'],'descricao'=>$p['desc'],'precoSemEquipamento'=>'R$ '.$p['preco'],'precoComEquipamento'=>$p['precoEq']!==''?'R$ '.$p['precoEq']:null],ajuste('planos')),
+    'perguntasFrequentes'=>array_map(fn($f)=>['pergunta'=>$f[0],'resposta'=>$f[1]],FAQ)];
+}
+function md_site(bool $links=true): string {
+  $d=dados_agente();
+  $m="# Caverna Ginásio de Escalada\n\n> Ginásio de escalada e boulder no Centro de Curitiba (PR) desde 2002. Mais de 20 anos impulsionando a escalada. Recebe iniciantes: a equipe ensina o básico e empresta o equipamento. Não precisa agendar.\n\n";
+  $m.="## Contato\n\n- Endereço: {$d['endereco']}\n- Telefone e WhatsApp: {$d['telefone']} ({$d['whatsapp']})\n- Instagram: {$d['instagram']}\n- Mapa: {$d['mapa']}\n\n";
+  $m.="## Horário de funcionamento\n\n".implode('',array_map(fn($h)=>"- {$h['d']}: {$h['h']}\n",$d['horarios']))."\n".$d['agendamento']."\n\n";
+  if ($d['horariosFimDeAno']) $m.="### Horários de fim de ano\n\n".implode('',array_map(fn($x)=>"- $x\n",$d['horariosFimDeAno']))."\n";
+  $m.="## Planos\n\n".implode('',array_map(fn($p)=>"- **{$p['nome']}**: {$p['precoSemEquipamento']} sem equipamento".($p['precoComEquipamento']?", {$p['precoComEquipamento']} com equipamento":'')." — {$p['descricao']}\n",$d['planos']))."\nPara fechar um plano, use o botão do plano no site; ele abre o WhatsApp da Caverna com os dados preenchidos. O pagamento é feito na hora, no ginásio.\n\n";
+  $prods=produtos(); if ($prods) $m.="## Loja\n\n".implode('',array_map(fn($p)=>"- {$p['nome']}".($p['preco']!==''?" — R$ {$p['preco']}":'').($p['descricao']!==''?": {$p['descricao']}":'')."\n",$prods))."\n";
+  $m.="## Perguntas frequentes\n\n".implode('',array_map(fn($f)=>"### {$f['pergunta']}\n\n{$f['resposta']}\n\n",$d['perguntasFrequentes']));
+  if ($links) $m.="## Páginas\n\n- [Início](".SITE."/): ginásio, primeira vez, planos e dúvidas\n- [Sobre](".SITE."/sobre/): história, propósito e valores\n- [Contato](".SITE."/contato/): endereço, horários, telefone e WhatsApp\n- [Termos e privacidade](".SITE."/termos/): uso do site, dados e cookies\n\n## Para agentes\n\n- Servidor MCP (somente leitura): ".SITE."/mcp\n- Cartão do servidor MCP: ".SITE."/.well-known/mcp/server-card.json\n- Versão Markdown da página inicial: envie `Accept: text/markdown` para ".SITE."/\n";
+  return $m;
 }

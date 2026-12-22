@@ -1,0 +1,52 @@
+{
+ "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+ "version": "1.0",
+ "protocolVersion": "2025-06-18",
+ "serverInfo": {
+  "name": "caverna-escalada",
+  "title": "Caverna Ginásio de Escalada",
+  "version": "1.0.0"
+ },
+ "name": "caverna-escalada",
+ "title": "Caverna Ginásio de Escalada",
+ "description": "Informações públicas e somente leitura do ginásio de escalada e boulder Caverna, no Centro de Curitiba: horários, planos e preços, perguntas frequentes e link do WhatsApp.",
+ "websiteUrl": "https://cavernaescalada.com.br/",
+ "iconUrl": "https://cavernaescalada.com.br/assets/logo.png",
+ "endpoint": "https://cavernaescalada.com.br/mcp",
+ "transport": {
+  "type": "streamable-http",
+  "endpoint": "https://cavernaescalada.com.br/mcp"
+ },
+ "remotes": [
+  {
+   "type": "streamable-http",
+   "url": "https://cavernaescalada.com.br/mcp"
+  }
+ ],
+ "capabilities": {
+  "tools": {
+   "listChanged": false
+  }
+ },
+ "authentication": {
+  "required": false,
+  "schemes": []
+ },
+ "tools": [
+  {
+   "name": "informacoes"
+  },
+  {
+   "name": "planos"
+  },
+  {
+   "name": "horarios"
+  },
+  {
+   "name": "perguntas_frequentes"
+  },
+  {
+   "name": "link_whatsapp"
+  }
+ ]
+}
