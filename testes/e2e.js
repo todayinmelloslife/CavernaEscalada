@@ -1,6 +1,6 @@
 // Uso: BASE=http://127.0.0.1:8090 USU=caverna SENHA=... node testes/e2e.js
 const {chromium}=require('playwright');
-const BASE=process.env.BASE||'http://127.0.0.1:8090', USU=process.env.USU||'caverna', SENHA=process.env.SENHA||'C4vern43sc4l4d4';
+const BASE=process.env.BASE||'http://127.0.0.1:8090', USU=process.env.USU||'caverna', SENHA=process.env.SENHA;
 const ok=(c,m)=>{if(!c){console.error('FALHOU: '+m);process.exitCode=1}else console.log('ok  '+m)};
 (async()=>{
   const b=await chromium.launch(), erros=[];

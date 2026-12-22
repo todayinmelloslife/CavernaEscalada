@@ -1,0 +1,23 @@
+Options -Indexes
+DirectoryIndex index.php
+ServerSignature Off
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^\.well-known/acme-challenge/ - [L]
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+RewriteRule ^(testes|docs|caverna-dados|\.git|\.github)(/|$) - [F,L]
+RewriteRule \.(md|sqlite|sqlite-wal|sqlite-shm|py|sh|yml|yaml)$ - [F,L]
+RewriteRule ^\.(?!well-known/) - [F,L]
+RewriteCond %{THE_REQUEST} \s/site/([^\s?]*) [NC]
+RewriteRule ^site/ /%1 [R=301,L]
+RewriteCond %{REQUEST_URI} !^/site/
+RewriteRule ^(.*)$ site/$1 [L]
+</IfModule>
+<FilesMatch "\.(md|sqlite|sqlite-wal|sqlite-shm|py|sh|yml|yaml)$">
+Require all denied
+</FilesMatch>

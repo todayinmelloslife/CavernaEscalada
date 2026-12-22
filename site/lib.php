@@ -43,7 +43,7 @@ const FAQ=[
 function dados_dir(): string {
   static $d;
   if ($d) return $d;
-  $fora=dirname(__DIR__).'/caverna-dados';
+  $fora=(basename(__DIR__)==='site'?dirname(__DIR__,2):dirname(__DIR__)).'/caverna-dados';
   if ((@is_dir($fora)||@mkdir($fora,0750,true))&&is_writable($fora)) return $d=$fora;
   $d=__DIR__.'/dados'; if (!is_dir($d)) @mkdir($d,0750,true);
   if (!is_file($d.'/.htaccess')) @file_put_contents($d.'/.htaccess',"Require all denied\n");
